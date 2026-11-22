@@ -396,7 +396,7 @@ public class StationClass {
 	 			
 	 			break;
 	 		case 2: break;
-	 		case 3: IntputCheck(name, "ENGINE Mk.2", "SCANNER Mk.2", "AUTOPILOT", num); break;
+	 		case 3: IntputCheck(name, "ENGINE Mk.2", "SCANNER Mk.1", "AUTOPILOT", num); break;
 	 		case 4: break;
 	 		}// switch "result" 			
 	 	  }while(result != 4); // do{}while
@@ -459,7 +459,7 @@ public class StationClass {
 	 		JOptionPane.showInputDialog(null, area);
 	 		break;
 	 		case 2: break;
-	 		case 3: IntputCheck(name, "LASER DRILL", "SCANNER Mk.1", "STORAGE Mk.2", num); break;
+	 		case 3: IntputCheck(name, "LASER DRILL", "SCANNER Mk.2", "STORAGE Mk.2", num); break;
 	 		case 4: break;
 	 		}// switch "result" 			
 	 	  }while(result != 4); // do{}while
@@ -555,19 +555,18 @@ public class StationClass {
 	 		area.setEditable(false);
 	 		area.setOpaque(false);
 
-	 		choseDig = JOptionPane.showInputDialog(null, area);
-	 		
+	 		choseDig = JOptionPane.showInputDialog(null, area);	
 	 		
 	 		if (choseDig == null) {
 	 		    return;
 	 		}
-	 		choseDig.trim();
- 			       if(choseDig.equals("1") || choseDig.trim().equalsIgnoreCase(opt1)) {
- 				PurchaseCheck(choseDig, name, opt1, num);
- 			} else if(choseDig.equals("2") || choseDig.trim().equalsIgnoreCase(opt2)) {
- 				PurchaseCheck(choseDig, name, opt2, num);
- 			} else if(choseDig.equals("3") || choseDig.trim().equalsIgnoreCase(opt3)) {
- 				PurchaseCheck(choseDig, name, opt3, num);
+	 		
+ 			       if(choseDig.equals("1") || choseDig.equalsIgnoreCase(opt1)) {
+ 				PurchaseCheck(name, opt1, num);
+ 			} else if(choseDig.equals("2") || choseDig.equalsIgnoreCase(opt2)) {
+ 				PurchaseCheck(name, opt2, num);
+ 			} else if(choseDig.equals("3") || choseDig.equalsIgnoreCase(opt3)) {
+ 				PurchaseCheck(name, opt3, num);
  			} else {// if...else if...else if
  				JOptionPane.showMessageDialog(null, "Incorrect input!");
  			}
@@ -578,13 +577,12 @@ public class StationClass {
 	 	
 
 	 // ========== PurchaseCheck ========== //
-	 private static void PurchaseCheck(String str, String name, String upgrade, int num) {
+	 private static void PurchaseCheck(String name, String upgrade, int num) {
 
-	     str = str.trim().toUpperCase();
 
-	     switch (str) {
+	     switch (upgrade) {
 
-	         case "ENGINE MK.1":
+	         case "ENGINE Mk.1":
 
 	             if (SpaceShip.engineCoef == 0) {
 	                 if (SpaceMap.credits >= 750) {
@@ -594,16 +592,16 @@ public class StationClass {
 	                     SpaceShip.engineCoef = 1;
 
 	                     switch (StationObj.get(num).stFracObj) {
-	                         case "Alterra Corporation": cost = 750 - (750 * (SpaceMap.AlterraRep / 100.0)); break;
-	                         case "Mongolian Independent States": cost = 750 - (750 * (SpaceMap.MISRep / 100.0)); break;
-	                         case "European Coalition": cost = 750 - (750 * (SpaceMap.ECRep / 100.0)); break;
-	                         case "DeepRockGalactic": cost = 750 - (750 * (SpaceMap.DRGRep / 100.0)); break;
+		                     case "Alterra Corporation": cost = 500 - (500 * (SpaceMap.AlterraRep / 100)); break;
+	                         case "Mongolian Independent States": cost = 500 - (500 * (SpaceMap.MISRep / 100)); break;
+	                         case "European Coalition": cost = 500 - (500 * (SpaceMap.ECRep / 100)); break;
+	                         case "DeepRockGalactic": cost = 500 - (500 * (SpaceMap.DRGRep / 100)); break;
 	                     }
 
 	                     SpaceMap.credits -= cost;
 
 	                     JOptionPane.showMessageDialog(null,
-	                         "Thank you for buying " + str + " for " + cost + " credits!",
+	                         "Thank you for buying " + upgrade + " for " + cost + " credits!",
 	                         "Thank you for choosing " + name + "!",
 	                         JOptionPane.PLAIN_MESSAGE);
 
@@ -619,7 +617,7 @@ public class StationClass {
 
 	         //-------------------------------------------------------------------------------------
 
-	         case "STORAGE MK.1":
+	         case "STORAGE Mk.1":
 
 	             if (SpaceShip.storageCoef == 50) {
 	                 if (SpaceMap.credits >= 275) {
@@ -629,16 +627,16 @@ public class StationClass {
 	                     SpaceShip.storageCoef += 50;
 
 	                     switch (StationObj.get(num).stFracObj) {
-	                         case "Alterra Corporation": cost = 275 - (275 * (SpaceMap.AlterraRep / 100.0)); break;
-	                         case "Mongolian Independent States": cost = 275 - (275 * (SpaceMap.MISRep / 100.0)); break;
-	                         case "European Coalition": cost = 275 - (275 * (SpaceMap.ECRep / 100.0)); break;
-	                         case "DeepRockGalactic": cost = 275 - (275 * (SpaceMap.DRGRep / 100.0)); break;
+		                     case "Alterra Corporation": cost = 500 - (500 * (SpaceMap.AlterraRep / 100)); break;
+	                         case "Mongolian Independent States": cost = 500 - (500 * (SpaceMap.MISRep / 100)); break;
+	                         case "European Coalition": cost = 500 - (500 * (SpaceMap.ECRep / 100)); break;
+	                         case "DeepRockGalactic": cost = 500 - (500 * (SpaceMap.DRGRep / 100)); break;
 	                     }
 
 	                     SpaceMap.credits -= cost;
 
 	                     JOptionPane.showMessageDialog(null,
-	                         "Thank you for buying " + str + " for " + cost + " credits!",
+	                         "Thank you for buying " + upgrade + " for " + cost + " credits!",
 	                         "Thank you for choosing " + name + "!",
 	                         JOptionPane.PLAIN_MESSAGE);
 
@@ -664,16 +662,16 @@ public class StationClass {
 	                     SpaceShip.Autopilot = true;
 
 	                     switch (StationObj.get(num).stFracObj) {
-	                         case "Alterra Corporation": cost = 500 - (500 * (SpaceMap.AlterraRep / 100.0)); break;
-	                         case "Mongolian Independent States": cost = 500 - (500 * (SpaceMap.MISRep / 100.0)); break;
-	                         case "European Coalition": cost = 500 - (500 * (SpaceMap.ECRep / 100.0)); break;
-	                         case "DeepRockGalactic": cost = 500 - (500 * (SpaceMap.DRGRep / 100.0)); break;
+		                     case "Alterra Corporation": cost = 500 - (500 * (SpaceMap.AlterraRep / 100)); break;
+	                         case "Mongolian Independent States": cost = 500 - (500 * (SpaceMap.MISRep / 100)); break;
+	                         case "European Coalition": cost = 500 - (500 * (SpaceMap.ECRep / 100)); break;
+	                         case "DeepRockGalactic": cost = 500 - (500 * (SpaceMap.DRGRep / 100)); break;
 	                     }
 
 	                     SpaceMap.credits -= cost;
 
 	                     JOptionPane.showMessageDialog(null,
-	                         "Thank you for buying " + str + " for " + cost + " credits!",
+	                         "Thank you for buying " + upgrade + " for " + cost + " credits!",
 	                         "Thank you for choosing " + name + "!",
 	                         JOptionPane.PLAIN_MESSAGE);
 
@@ -689,7 +687,7 @@ public class StationClass {
 
 	         //-------------------------------------------------------------------------------------
 
-	         case "SCANNER MK.1":
+	         case "SCANNER Mk.1":
 
 	             if (SpaceShip.scanLVL == 0) {
 	                 if (SpaceMap.credits >= 500) {
@@ -699,16 +697,16 @@ public class StationClass {
 	                     SpaceShip.scanLVL = 1;
 
 	                     switch (StationObj.get(num).stFracObj) {
-	                         case "Alterra Corporation": cost = 500 - (500 * (SpaceMap.AlterraRep / 100.0)); break;
-	                         case "Mongolian Independent States": cost = 500 - (500 * (SpaceMap.MISRep / 100.0)); break;
-	                         case "European Coalition": cost = 500 - (500 * (SpaceMap.ECRep / 100.0)); break;
-	                         case "DeepRockGalactic": cost = 500 - (500 * (SpaceMap.DRGRep / 100.0)); break;
+	                         case "Alterra Corporation": cost = 500 - (500 * (SpaceMap.AlterraRep / 100)); break;
+	                         case "Mongolian Independent States": cost = 500 - (500 * (SpaceMap.MISRep / 100)); break;
+	                         case "European Coalition": cost = 500 - (500 * (SpaceMap.ECRep / 100)); break;
+	                         case "DeepRockGalactic": cost = 500 - (500 * (SpaceMap.DRGRep / 100)); break;
 	                     }
 
 	                     SpaceMap.credits -= cost;
 
 	                     JOptionPane.showMessageDialog(null,
-	                         "Thank you for buying " + str + " for " + cost + " credits!",
+	                         "Thank you for buying " + upgrade + " for " + cost + " credits!",
 	                         "Thank you for choosing " + name + "!",
 	                         JOptionPane.PLAIN_MESSAGE);
 
@@ -734,16 +732,16 @@ public class StationClass {
 	                     SpaceShip.hasDrill = true;
 
 	                     switch (StationObj.get(num).stFracObj) {
-	                         case "Alterra Corporation": cost = 750 - (750 * (SpaceMap.AlterraRep / 100.0)); break;
-	                         case "Mongolian Independent States": cost = 750 - (750 * (SpaceMap.MISRep / 100.0)); break;
-	                         case "European Coalition": cost = 750 - (750 * (SpaceMap.ECRep / 100.0)); break;
-	                         case "DeepRockGalactic": cost = 750 - (750 * (SpaceMap.DRGRep / 100.0)); break;
+	                         case "Alterra Corporation": cost = 750 - (750 * (SpaceMap.AlterraRep / 100)); break;
+	                         case "Mongolian Independent States": cost = 750 - (750 * (SpaceMap.MISRep / 100)); break;
+	                         case "European Coalition": cost = 750 - (750 * (SpaceMap.ECRep / 100)); break;
+	                         case "DeepRockGalactic": cost = 750 - (750 * (SpaceMap.DRGRep / 100)); break;
 	                     }
 
 	                     SpaceMap.credits -= cost;
 
 	                     JOptionPane.showMessageDialog(null,
-	                         "Thank you for buying " + str + " for " + cost + " credits!",
+	                         "Thank you for buying " + upgrade + " for " + cost + " credits!",
 	                         "Thank you for choosing " + name + "!",
 	                         JOptionPane.PLAIN_MESSAGE);
 
@@ -759,7 +757,7 @@ public class StationClass {
 
 	         //-------------------------------------------------------------------------------------
 
-	         case "HAUL MK.1":
+	         case "HAUL Mk.1":
 
 	             if (SpaceShip.haulDefCoef == 0) {
 	                 if (SpaceMap.credits >= 825) {
@@ -769,16 +767,16 @@ public class StationClass {
 	                     SpaceShip.haulDefCoef += 15;
 
 	                     switch (StationObj.get(num).stFracObj) {
-	                         case "Alterra Corporation": cost = 825 - (825 * (SpaceMap.AlterraRep / 100.0)); break;
-	                         case "Mongolian Independent States": cost = 825 - (825 * (SpaceMap.MISRep / 100.0)); break;
-	                         case "European Coalition": cost = 825 - (825 * (SpaceMap.ECRep / 100.0)); break;
-	                         case "DeepRockGalactic": cost = 825 - (825 * (SpaceMap.DRGRep / 100.0)); break;
+	                         case "Alterra Corporation": cost = 825 - (825 * (SpaceMap.AlterraRep / 100)); break;
+	                         case "Mongolian Independent States": cost = 825 - (825 * (SpaceMap.MISRep / 100)); break;
+	                         case "European Coalition": cost = 825 - (825 * (SpaceMap.ECRep / 100)); break;
+	                         case "DeepRockGalactic": cost = 825 - (825 * (SpaceMap.DRGRep / 100)); break;
 	                     }
 
 	                     SpaceMap.credits -= cost;
 
 	                     JOptionPane.showMessageDialog(null,
-	                         "Thank you for buying " + str + " for " + cost + " credits!",
+	                         "Thank you for buying " + upgrade + " for " + cost + " credits!",
 	                         "Thank you for choosing " + name + "!",
 	                         JOptionPane.PLAIN_MESSAGE);
 
@@ -794,7 +792,7 @@ public class StationClass {
 
 	         //-------------------------------------------------------------------------------------
 
-	         case "ENGINE MK.2":
+	         case "ENGINE Mk.2":
 
 	             if (SpaceShip.engineCoef == 1) {
 	                 if (SpaceMap.credits >= 1250) {
@@ -804,16 +802,16 @@ public class StationClass {
 	                     SpaceShip.engineCoef = 2;
 
 	                     switch (StationObj.get(num).stFracObj) {
-	                         case "Alterra Corporation": cost = 1250 - (1250 * (SpaceMap.AlterraRep / 100.0)); break;
-	                         case "Mongolian Independent States": cost = 1250 - (1250 * (SpaceMap.MISRep / 100.0)); break;
-	                         case "European Coalition": cost = 1250 - (1250 * (SpaceMap.ECRep / 100.0)); break;
-	                         case "DeepRockGalactic": cost = 1250 - (1250 * (SpaceMap.DRGRep / 100.0)); break;
+	                         case "Alterra Corporation": cost = 1250 - (1250 * (SpaceMap.AlterraRep / 100)); break;
+	                         case "Mongolian Independent States": cost = 1250 - (1250 * (SpaceMap.MISRep / 100)); break;
+	                         case "European Coalition": cost = 1250 - (1250 * (SpaceMap.ECRep / 100)); break;
+	                         case "DeepRockGalactic": cost = 1250 - (1250 * (SpaceMap.DRGRep / 100)); break;
 	                     }
 
 	                     SpaceMap.credits -= cost;
 
 	                     JOptionPane.showMessageDialog(null,
-	                         "Thank you for buying " + str + " for " + cost + " credits!",
+	                         "Thank you for buying " + upgrade + " for " + cost + " credits!",
 	                         "Thank you for choosing " + name + "!",
 	                         JOptionPane.PLAIN_MESSAGE);
 
@@ -832,7 +830,7 @@ public class StationClass {
 
 	         //-------------------------------------------------------------------------------------
 
-	         case "STORAGE MK.2":
+	         case "STORAGE Mk.2":
 
 	             if (SpaceShip.storageCoef == 100) {
 	                 if (SpaceMap.credits >= 575) {
@@ -842,16 +840,16 @@ public class StationClass {
 	                     SpaceShip.storageCoef += 100;
 
 	                     switch (StationObj.get(num).stFracObj) {
-	                         case "Alterra Corporation": cost = 575 - (575 * (SpaceMap.AlterraRep / 100.0)); break;
-	                         case "Mongolian Independent States": cost = 575 - (575 * (SpaceMap.MISRep / 100.0)); break;
-	                         case "European Coalition": cost = 575 - (575 * (SpaceMap.ECRep / 100.0)); break;
-	                         case "DeepRockGalactic": cost = 575 - (575 * (SpaceMap.DRGRep / 100.0)); break;
+	                         case "Alterra Corporation": cost = 575 - (575 * (SpaceMap.AlterraRep / 100)); break;
+	                         case "Mongolian Independent States": cost = 575 - (575 * (SpaceMap.MISRep / 100)); break;
+	                         case "European Coalition": cost = 575 - (575 * (SpaceMap.ECRep / 100)); break;
+	                         case "DeepRockGalactic": cost = 575 - (575 * (SpaceMap.DRGRep / 100)); break;
 	                     }
 
 	                     SpaceMap.credits -= cost;
 
 	                     JOptionPane.showMessageDialog(null,
-	                         "Thank you for buying " + str + " for " + cost + " credits!",
+	                         "Thank you for buying " + upgrade + " for " + cost + " credits!",
 	                         "Thank you for choosing " + name + "!",
 	                         JOptionPane.PLAIN_MESSAGE);
 
@@ -870,7 +868,7 @@ public class StationClass {
 
 	         //-------------------------------------------------------------------------------------
 
-	         case "SCANNER MK.2":
+	         case "SCANNER Mk.2":
 
 	             if (SpaceShip.scanLVL == 1) {
 	                 if (SpaceMap.credits >= 1000) {
@@ -880,16 +878,16 @@ public class StationClass {
 	                     SpaceShip.scanLVL += 1;
 
 	                     switch (StationObj.get(num).stFracObj) {
-	                         case "Alterra Corporation": cost = 1000 - (1000 * (SpaceMap.AlterraRep / 100.0)); break;
-	                         case "Mongolian Independent States": cost = 1000 - (1000 * (SpaceMap.MISRep / 100.0)); break;
-	                         case "European Coalition": cost = 1000 - (1000 * (SpaceMap.ECRep / 100.0)); break;
-	                         case "DeepRockGalactic": cost = 1000 - (1000 * (SpaceMap.DRGRep / 100.0)); break;
+	                         case "Alterra Corporation": cost = 1000 - (1000 * (SpaceMap.AlterraRep / 100)); break;
+	                         case "Mongolian Independent States": cost = 1000 - (1000 * (SpaceMap.MISRep / 100)); break;
+	                         case "European Coalition": cost = 1000 - (1000 * (SpaceMap.ECRep / 100)); break;
+	                         case "DeepRockGalactic": cost = 1000 - (1000 * (SpaceMap.DRGRep / 100)); break;
 	                     }
 
 	                     SpaceMap.credits -= cost;
 
 	                     JOptionPane.showMessageDialog(null,
-	                         "Thank you for buying " + str + " for " + cost + " credits!",
+	                         "Thank you for buying " + upgrade + " for " + cost + " credits!",
 	                         "Thank you for choosing " + name + "!",
 	                         JOptionPane.PLAIN_MESSAGE);
 
@@ -908,7 +906,7 @@ public class StationClass {
 
 	         //-------------------------------------------------------------------------------------
 
-	         case "HAUL MK.2":
+	         case "HAUL Mk.2":
 
 	             if (SpaceShip.haulDefCoef == 15) {
 	                 if (SpaceMap.credits >= 1500) {
@@ -918,16 +916,16 @@ public class StationClass {
 	                     SpaceShip.haulDefCoef += 15;
 
 	                     switch (StationObj.get(num).stFracObj) {
-	                         case "Alterra Corporation": cost = 1500 - (1500 * (SpaceMap.AlterraRep / 100.0)); break;
-	                         case "Mongolian Independent States": cost = 1500 - (1500 * (SpaceMap.MISRep / 100.0)); break;
-	                         case "European Coalition": cost = 1500 - (1500 * (SpaceMap.ECRep / 100.0)); break;
-	                         case "DeepRockGalactic": cost = 1500 - (1500 * (SpaceMap.DRGRep / 100.0)); break;
+	                         case "Alterra Corporation": cost = 1500 - (1500 * (SpaceMap.AlterraRep / 100)); break;
+	                         case "Mongolian Independent States": cost = 1500 - (1500 * (SpaceMap.MISRep / 100)); break;
+	                         case "European Coalition": cost = 1500 - (1500 * (SpaceMap.ECRep / 100)); break;
+	                         case "DeepRockGalactic": cost = 1500 - (1500 * (SpaceMap.DRGRep / 100)); break;
 	                     }
 
 	                     SpaceMap.credits -= cost;
 
 	                     JOptionPane.showMessageDialog(null,
-	                         "Thank you for buying " + str + " for " + cost + " credits!",
+	                         "Thank you for buying " + upgrade + " for " + cost + " credits!",
 	                         "Thank you for choosing " + name + "!",
 	                         JOptionPane.PLAIN_MESSAGE);
 
@@ -946,7 +944,7 @@ public class StationClass {
 
 	         //-------------------------------------------------------------------------------------
 
-	         case "FUEL TANK MK.1":
+	         case "FUEL TANK Mk.1":
 
 	             if (SpaceMap.fCap == 250) {
 	                 if (SpaceMap.credits >= 950) {
@@ -956,16 +954,16 @@ public class StationClass {
 	                     SpaceMap.fCap += 250;
 
 	                     switch (StationObj.get(num).stFracObj) {
-	                         case "Alterra Corporation": cost = 950 - (950 * (SpaceMap.AlterraRep / 100.0)); break;
-	                         case "Mongolian Independent States": cost = 950 - (950 * (SpaceMap.MISRep / 100.0)); break;
-	                         case "European Coalition": cost = 950 - (950 * (SpaceMap.ECRep / 100.0)); break;
-	                         case "DeepRockGalactic": cost = 950 - (950 * (SpaceMap.DRGRep / 100.0)); break;
+	                         case "Alterra Corporation": cost = 950 - (950 * (SpaceMap.AlterraRep / 100)); break;
+	                         case "Mongolian Independent States": cost = 950 - (950 * (SpaceMap.MISRep / 100)); break;
+	                         case "European Coalition": cost = 950 - (950 * (SpaceMap.ECRep / 100)); break;
+	                         case "DeepRockGalactic": cost = 950 - (950 * (SpaceMap.DRGRep / 100)); break;
 	                     }
 
 	                     SpaceMap.credits -= cost;
 
 	                     JOptionPane.showMessageDialog(null,
-	                         "Thank you for buying " + str + " for " + cost + " credits!",
+	                         "Thank you for buying " + upgrade + " for " + cost + " credits!",
 	                         "Thank you for choosing " + name + "!",
 	                         JOptionPane.PLAIN_MESSAGE);
 

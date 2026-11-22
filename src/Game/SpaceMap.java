@@ -21,7 +21,7 @@ public class SpaceMap {
 	public static double version = 0.4;
 	public static int pDisc = 0;
 	//public static int TileDist = 150000;
-	public static int StorageCap = 250;
+	public static int StorageCap = 50;
 	public static DecimalFormat df1 = new DecimalFormat( "#.##" );
 	public static Scanner scan = new Scanner(System.in);
 	
@@ -29,6 +29,9 @@ public class SpaceMap {
 	
 	//================= Main =================// Calls methods
 	public static void main(String[] args) {
+		
+		
+		
 		Random rCredits = new Random();
 		StationClass.loadStations();
 		credits = rCredits.nextInt(1000) + 506750;
@@ -297,14 +300,11 @@ public class SpaceMap {
 			}// if
 			}// i
 			
-			
-			
 			mapPrint(WorldMap);
 			
 			}while(ctrl != "x" && fuel > 0); // do{}while
-		}
+		}// if...else
 				
-		
 		return fuel;
 	}//rCTRL
 	
@@ -385,7 +385,7 @@ public class SpaceMap {
 	public static void mapPrint(char[][] arr) {
 		System.out.println("\n".repeat(WorldMap.length));
 		System.out.println("--".repeat(WorldMap.length));
-
+		
 	    for (int i = 0; i < arr.length; i++) {
 	        for (int j = 0; j < arr[i].length; j++) {
 
@@ -424,31 +424,12 @@ public class SpaceMap {
 	
 	//================= pAction =================// Shows planet activities
 	public static void pAction() {
-	    Object[] options = {"Scan", "Continue exploration"};
-	    Object[] options2 = {"Scan (not available)", "Continue exploration"};
-	    if(SpaceShip.scanLVL == 0) {
-	    	int selectedPlanet = JOptionPane.showOptionDialog(
-	        null,
-	        "What would you like to do?",
-	        "Planet discovered!",
-	        JOptionPane.DEFAULT_OPTION,
-	        JOptionPane.QUESTION_MESSAGE,
-	        null,
-	        options2,
-	        options2[0]
-	    );
-	    	
-	    	 if (selectedPlanet == 0) {
-	    		return;
-	 	    } else if (selectedPlanet == 1) {
-	 	        JOptionPane.showMessageDialog(null, "Continuing exploration...");
-	 	        //rCTRL();
-	 	    }
-	    	
-	    } else {
-	    int selectedPlanet = JOptionPane.showOptionDialog(
+	    Object[] options = {"Scan", "Mine", "Continue exploration"};
+	    int selectedPlanet;
+	    do {
+	    selectedPlanet = JOptionPane.showOptionDialog(
 		        null,
-		        "What would you like to do?",
+		        "",
 		        "Planet discovered!",
 		        JOptionPane.DEFAULT_OPTION,
 		        JOptionPane.QUESTION_MESSAGE,
@@ -458,12 +439,23 @@ public class SpaceMap {
 		    );
 
 	    if (selectedPlanet == 0) {
-	        PlanetGeneration.pg(WorldMap, rX, rY);
-	    } else if (selectedPlanet == 1) {
+	    	switch(SpaceShip.scanLVL) {
+	    	case 0: JOptionPane.showMessageDialog(null, "Buy a scanner first!", "Warning", JOptionPane.WARNING_MESSAGE); break;
+	    		default: PlanetGeneration.pg(WorldMap, rX, rY);
+	    	}// switch "SpaceShip.scanLVL" 
+	        
+	    } else if (selectedPlanet == 1){
+	    	if(!SpaceShip.hasDrill) {
+	    		JOptionPane.showMessageDialog(null, "Buy a drill first!", "Warning", JOptionPane.WARNING_MESSAGE);
+	    	} else {
+	    	 JOptionPane.showMessageDialog(null, "Drooling");	
+	    	}// if...else
+	    	
+	    } else {
 	        JOptionPane.showMessageDialog(null, "Continuing exploration...");
 	        //rCTRL();
-	    }
-	  }
+	    }// if...else if...else
+	   }while(selectedPlanet!=2);
 	}//pAction
 
 	

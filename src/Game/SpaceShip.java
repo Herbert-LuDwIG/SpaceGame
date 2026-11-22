@@ -6,10 +6,20 @@ import javax.swing.JOptionPane;
 import javax.swing.JTextArea;
 
 public class SpaceShip {
+	
 	// ========== Attributes ========== //
 	public static boolean hasDrill = false, Autopilot = false;
-	public static int engineCoef = 0, scanLVL = 1, storageCoef = 50, haulDefCoef = 0;
-	public static double Fe = 1, Cu = 0, U = 1 , Al = 1, Ti = 0;
+	public static int engineCoef = 0, scanLVL = 0, storageCoef = 50, haulDefCoef = 0;
+	public static double Fe = 0, Cu = 0, U = 0, Al = 0, Ti = 0, Chalcopyrite = 0, Chamosite = 0, Esperite = 0, Hydroxyapatite = 0, Langbeinite = 0, Stannite = 0;
+	
+	
+	
+	
+	
+	
+	
+	
+	
 	
 	// ========== InventoryCheck ========== // Shows player's inventory
 	public static void InventoryCheck() {
@@ -19,6 +29,15 @@ public class SpaceShip {
 											"Aluminium ore: " + Al + "/" + SpaceMap.StorageCap + " kg\n" + 
 											"Titanium ore: " + Ti + "/" + SpaceMap.StorageCap + " kg\n"  , "Storage", JOptionPane.INFORMATION_MESSAGE);
 	}// InventoryCheck
+	
+	
+	
+	
+	
+	
+	
+	
+	
 	
 	
 	
