@@ -11,26 +11,29 @@ public class SpaceShip {
 	public static boolean hasDrill = false, Autopilot = false;
 	public static int engineCoef = 0, scanLVL = 0, storageCoef = 50, haulDefCoef = 0;
 	public static double Fe = 0, Cu = 0, U = 0, Al = 0, Ti = 0, Chalcopyrite = 0, Chamosite = 0, Esperite = 0, Hydroxyapatite = 0, Langbeinite = 0, Stannite = 0;
-	
-	
-	
-	
-	
-	
+	public static int StorageCap = 50;
+	public static int shipStorageHP = 100, shipEngineHP = 100, shipThrustersHP = 100;
+	//public static double shipHP = (shipStorageHP + shipEngineHP + shipThrustersHP) / 3;
 	
 	
 	
 	
 	// ========== InventoryCheck ========== // Shows player's inventory
 	public static void InventoryCheck() {
-		JOptionPane.showMessageDialog(null, "Iron ore: " + Fe + "/" + SpaceMap.StorageCap + " kg\n" + 
-											"Copper ore: " + Cu + "/" + SpaceMap.StorageCap + " kg\n" + 
-											"Uranuim ore: " + U + "/" + SpaceMap.StorageCap + " kg\n"  +
-											"Aluminium ore: " + Al + "/" + SpaceMap.StorageCap + " kg\n" + 
-											"Titanium ore: " + Ti + "/" + SpaceMap.StorageCap + " kg\n"  , "Storage", JOptionPane.INFORMATION_MESSAGE);
+		JOptionPane.showMessageDialog(null, "Iron ore: " + Fe + "/" + StorageCap + " kg\n" + 
+											"Copper ore: " + Cu + "/" + StorageCap + " kg\n" + 
+											"Uranuim ore: " + U + "/" + StorageCap + " kg\n"  +
+											"Aluminium ore: " + Al + "/" + StorageCap + " kg\n" + 
+											"Titanium ore: " + Ti + "/" + StorageCap + " kg\n" +
+											"-----------------------------------------\n" + 
+											"Chalcopyrite: " + Chalcopyrite + "/" + StorageCap + " kg\n" +
+											"Chamosite: " + Chamosite + "/" + StorageCap + " kg\n" +
+											"Esperite: " + Esperite + "/" + StorageCap + " kg\n" +
+											"Hydroxyapatite: " + Hydroxyapatite + "/" + StorageCap + " kg\n" +
+											"Langbeinite: " + Langbeinite + "/" + StorageCap + " kg\n" +
+											"Stannite: " + Stannite + "/" + StorageCap + " kg\n", "Storage", JOptionPane.INFORMATION_MESSAGE);
+											
 	}// InventoryCheck
-	
-	
 	
 	
 	
@@ -89,8 +92,7 @@ public class SpaceShip {
 		Upgradesarea.setOpaque(false);
 	 
 		JOptionPane.showMessageDialog(null, Upgradesarea);
-	 
-	 
+	  
 	}// UpgradesCheck
 	
 }// class 

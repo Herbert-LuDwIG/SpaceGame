@@ -1,8 +1,11 @@
 package Game;
 
 public class Minerals {
+	// ========== Attributes ========== // 
 	String mineralName;
 	double mineralKg;
+	
+	
 	
 	// ================= Minerals constructor ================= //
 	Minerals(String name, double kg){
@@ -20,13 +23,8 @@ public class Minerals {
 	        Minerals min = (Minerals) obj;
 	        smth += min.mineralName + "; ";
 	    }
-
 	    return smth;
 	}// showArray
-	
-	
-	
-	
 	
 	
 	

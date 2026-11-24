@@ -19,6 +19,7 @@ public class StationClass {
 	static ArrayList<StationClass> StationObj = new ArrayList<>();
 	private String stNameObj, stFracObj, stTypeObj;
 	private static double fuelCostPerUnit = 5;
+	private static double repairCostPerHP = 12;
 	private static Random rand = new Random();
 	private static int rSt1, rSt2, rSt3;
 	//private int ID;
@@ -74,8 +75,6 @@ public class StationClass {
 	 public static void sg(char[][] arr, int i, int j) {
 		 int stID = (i*100)+j;
 		 String name;
-		
-		 
 		 
 	        if (StationObj.get(stID) == null) {
 	        	
@@ -110,15 +109,15 @@ public class StationClass {
 	 
 	//================= stActivity =================// Shows station activities 
 	 	private static void stActivity(int num) {
-	 		//JOptionPane.showMessageDialog(null, StationObj.get(num).stTypeObj);
 	 		rSt1 = rand.nextInt(10);
 	 		rSt2 = rand.nextInt(10);
 	 		rSt3 = rand.nextInt(10);
 	 		
-	 		trade(StationObj.get(num).stFracObj, StationObj.get(num).stTypeObj, num);
-	 		
+	 		trade(StationObj.get(num).stFracObj, StationObj.get(num).stTypeObj, num);	
 	    }// stActivity
 	 
+	 	
+	 	
 	 	
 	 	
 	 	
@@ -126,8 +125,6 @@ public class StationClass {
 	 	private static void refuel(int num) {
 	 		
 	 	    double cost = (SpaceMap.fCap - SpaceMap.fuel) * fuelCostPerUnit;
-	 	    System.out.println(cost);
-	 	    System.out.println(cost);
 	 	    
 	 	    switch(StationObj.get(num).stFracObj) {
 			case "Alterra Corporation": cost = cost - (cost * (SpaceMap.AlterraRep/100)); break;
@@ -147,6 +144,54 @@ public class StationClass {
 	 	        JOptionPane.showMessageDialog(null,"Not enough credits!");
 	 	    }// if...else
 	 	 }// refuel
+	 	
+	 	
+	 		
+	 	
+	 	
+	 	
+	 	// ========== repair ========== // Fully restores durability of the ship
+	 	private static void repair(int num) {					
+	 		double cost = ((100 - SpaceShip.shipThrustersHP) + (100 - SpaceShip.shipEngineHP) + (100 - SpaceShip.shipStorageHP)) * repairCostPerHP;
+	 			 		
+	 		switch(StationObj.get(num).stFracObj) {
+	 			case "Alterra Corporation": cost = cost - (cost * (SpaceMap.AlterraRep/100)); break;
+	 			case "Mongolian Independent States": cost = cost - (cost * (SpaceMap.MISRep/100)); break;
+	 			case "European Coalition": cost = cost - (cost * (SpaceMap.ECRep/100)); break;
+	 			case "DeepRockGalactic": cost = cost - (cost * (SpaceMap.DRGRep/100)); break;
+			}// switch
+	 		
+	 		Object[] options = {"Yes", "No"};
+	 		
+	 		int result = JOptionPane.showOptionDialog(null, "Are you sure to repair your ship for " + cost + " credits?",
+	 												  StationObj.get(num).stFracObj + "'s " + StationObj.get(num).stTypeObj,
+	 												  JOptionPane.YES_NO_CANCEL_OPTION, JOptionPane.PLAIN_MESSAGE, null, options, options[0]);
+	   									
+	   		if(result == -1) 							 
+	   			result = 1;
+	   		
+	   		switch(result) {			
+	   			case 0:
+	   				if(SpaceShip.shipThrustersHP == 100 && SpaceShip.shipEngineHP == 100 && SpaceShip.shipStorageHP == 100) {
+	   				JOptionPane.showMessageDialog(null, "Your ship doesn't need a repair!");	
+	   				} else if(SpaceMap.credits >= cost && SpaceShip.shipThrustersHP < 100 || SpaceMap.credits >= cost && SpaceShip.shipEngineHP < 100 || SpaceMap.credits >= cost && SpaceShip.shipStorageHP < 100){
+	   					SpaceShip.shipThrustersHP = 100;
+	   					SpaceShip.shipEngineHP = 100;
+	   					SpaceShip.shipStorageHP = 100;
+	   					SpaceMap.credits += cost;
+	   				} else {
+	   					JOptionPane.showMessageDialog(null,"Not enough credits!");
+	   				}// if...else if()...else
+	   				break;
+	   			case 1: break;
+	   		}
+	   								
+	 		
+	 		
+	 		
+	 	}// repair
+	 	
+	 	
 	 	
 	 	
 	 	
@@ -216,7 +261,7 @@ public class StationClass {
 	 			    "Spaceship",
 	 			    "Leave"
 	 			};
-	 		int result;
+	 		int result, rep = 0;
 	 		String WelcomeMessage =  "========================================================================================\n"
 						 	+ "                                    																		  Welcome to " +  StationObj.get(num).stNameObj + "!\n"
 						 	+ "========================================================================================";
@@ -226,10 +271,17 @@ public class StationClass {
 	 		WelcomeArea.setEditable(false);
 	 		WelcomeArea.setOpaque(false);
 	 		
+	 		switch(StationObj.get(num).stFracObj) {
+	 		case "Alterra Corporation": 		 rep = SpaceMap.AlterraRep; break;
+	 		case "Mongolian Independent States": rep = SpaceMap.MISRep; break;
+	 		case "European Coalition":			 rep = SpaceMap.ECRep; break;
+	 		case "DeepRockGalactic":			 rep = SpaceMap.DRGRep; break;
+	 		}// switch "StationObj.get(num).stFracObj"
+	 		
 	 		do {
 	 		 result = JOptionPane.showOptionDialog(null,
-	 				 					 WelcomeMessage,
-	 				 					 StationObj.get(num).stFracObj + "'s " + StationObj.get(num).stTypeObj,
+	 				WelcomeMessage,
+	 				StationObj.get(num).stFracObj + "'s " + StationObj.get(num).stTypeObj + " | Reputation: " + rep,
 	   									 JOptionPane.YES_NO_CANCEL_OPTION,
 	   									 JOptionPane.PLAIN_MESSAGE, 
 	   									 null,
@@ -269,7 +321,7 @@ public class StationClass {
 	 		}// switch "result" 			
 	 	  }while(result != 4); // do{}while
 	 	}// tradeCiv
-	 	//------------------------------------------------------------------------------------------------------------------------------
+	 	//------------------------------------------------------------------------------------------------------------------------------// Military outpost
 	 	private static void tradeMil(String name, int num) {
 	 		
 	 		Object[] optionsMil = {
@@ -279,7 +331,7 @@ public class StationClass {
 	 			    "Spaceship",
 	 			    "Leave"
 	 			};
-	 		int result;
+	 		int result, rep = 0;
 	 		String WelcomeMessage =  "========================================================================================\n"
 						 	+ "                                    																		  Welcome to " +  StationObj.get(num).stNameObj + "!\n"
 						 	+ "========================================================================================";
@@ -289,10 +341,17 @@ public class StationClass {
 	 		WelcomeArea.setEditable(false);
 	 		WelcomeArea.setOpaque(false);
 	 		
+	 		switch(StationObj.get(num).stFracObj) {
+	 		case "Alterra Corporation": 		 rep = SpaceMap.AlterraRep; break;
+	 		case "Mongolian Independent States": rep = SpaceMap.MISRep; break;
+	 		case "European Coalition":			 rep = SpaceMap.ECRep; break;
+	 		case "DeepRockGalactic":			 rep = SpaceMap.DRGRep; break;
+	 		}// switch "StationObj.get(num).stFracObj"
+	 		
 	 		do {
 	 		 result = JOptionPane.showOptionDialog(null,
 	 				WelcomeMessage,
-	 				StationObj.get(num).stFracObj + "'s " + StationObj.get(num).stTypeObj,
+	 				StationObj.get(num).stFracObj + "'s " + StationObj.get(num).stTypeObj + " | Reputation: " + rep,
 	   									 JOptionPane.YES_NO_CANCEL_OPTION,
 	   									 JOptionPane.PLAIN_MESSAGE, 
 	   									 null,
@@ -335,7 +394,7 @@ public class StationClass {
 	 		}// switch "result" 			
 	 	  }while(result != 4); // do{}while
 	 	}// tradeMil
-	 	//------------------------------------------------------------------------------------------------------------------------------
+	 	//------------------------------------------------------------------------------------------------------------------------------// Scientific outpost
 	 	private static void tradeSci(String name, int num) {
 	 		
 	 		Object[] optionsSci = {
@@ -345,7 +404,7 @@ public class StationClass {
 	 			    "Spaceship",
 	 			    "Leave"
 	 			};
-	 		int result;
+	 		int result, rep = 0;
 	 		String WelcomeMessage =  "========================================================================================\n"
 						 	+ "                                    																		  Welcome to " +  StationObj.get(num).stNameObj + "!\n"
 						 	+ "========================================================================================";
@@ -355,10 +414,17 @@ public class StationClass {
 	 		WelcomeArea.setEditable(false);
 	 		WelcomeArea.setOpaque(false);
 	 		
+	 		switch(StationObj.get(num).stFracObj) {
+	 		case "Alterra Corporation": 		 rep = SpaceMap.AlterraRep; break;
+	 		case "Mongolian Independent States": rep = SpaceMap.MISRep; break;
+	 		case "European Coalition":			 rep = SpaceMap.ECRep; break;
+	 		case "DeepRockGalactic":			 rep = SpaceMap.DRGRep; break;
+	 		}// switch "StationObj.get(num).stFracObj"
+	 		
 	 		do {
 	 		 result = JOptionPane.showOptionDialog(null,
 	 				WelcomeMessage,
-	 				StationObj.get(num).stFracObj + "'s " + StationObj.get(num).stTypeObj,
+	 				StationObj.get(num).stFracObj + "'s " + StationObj.get(num).stTypeObj + " | Reputation: " + rep,
 	   									 JOptionPane.YES_NO_CANCEL_OPTION,
 	   									 JOptionPane.PLAIN_MESSAGE, 
 	   									 null,
@@ -401,7 +467,7 @@ public class StationClass {
 	 		}// switch "result" 			
 	 	  }while(result != 4); // do{}while
 	 	}// tradeSci
-	 	//------------------------------------------------------------------------------------------------------------------------------
+	 	//------------------------------------------------------------------------------------------------------------------------------// Mining outpost
 	 	private static void tradeMin(String name, int num) {
 	 		
 	 		Object[] optionsMin = {
@@ -411,7 +477,7 @@ public class StationClass {
 	 			    "Spaceship",
 	 			    "Leave"
 	 			};
-	 		int result;
+	 		int result, rep = 0;
 	 		String WelcomeMessage =  "========================================================================================\n"
 						 	+ "                                    																		  Welcome to " +  StationObj.get(num).stNameObj + "!\n"
 						 	+ "========================================================================================";
@@ -421,10 +487,17 @@ public class StationClass {
 	 		WelcomeArea.setEditable(false);
 	 		WelcomeArea.setOpaque(false);
 	 		
+	 		switch(StationObj.get(num).stFracObj) {
+	 		case "Alterra Corporation": 		 rep = SpaceMap.AlterraRep; break;
+	 		case "Mongolian Independent States": rep = SpaceMap.MISRep; break;
+	 		case "European Coalition":			 rep = SpaceMap.ECRep; break;
+	 		case "DeepRockGalactic":			 rep = SpaceMap.DRGRep; break;
+	 		}// switch "StationObj.get(num).stFracObj"
+	 		
 	 		do {
 	 		 result = JOptionPane.showOptionDialog(null,
 	 				WelcomeMessage,
-	 				StationObj.get(num).stFracObj + "'s " + StationObj.get(num).stTypeObj,
+	 				StationObj.get(num).stFracObj + "'s " + StationObj.get(num).stTypeObj + " | Reputation: " + rep,
 	   									 JOptionPane.YES_NO_CANCEL_OPTION,
 	   									 JOptionPane.PLAIN_MESSAGE, 
 	   									 null,
@@ -464,70 +537,58 @@ public class StationClass {
 	 		}// switch "result" 			
 	 	  }while(result != 4); // do{}while
 	 	}// tradeMin
-	 	//------------------------------------------------------------------------------------------------------------------------------
+	 	//------------------------------------------------------------------------------------------------------------------------------// Shipyard
 	 	private static void tradeSPD(String name, int num) {
 	 		
 	 		Object[] optionsSPD = {
 	 			    "Refuel",
+	 			    "Repair",
 	 			    "Missions",
 	 			    "Spaceship",
 	 			    "Leave"
 	 			};
-	 		int result;
+	 		int result, rep = 0;
 	 		String WelcomeMessage =  "========================================================================================\n"
-						 		   + "                           Welcome to " +  StationObj.get(num).stNameObj + "!\n"
-						 		   + "========================================================================================";
+						 	+ "                                    																		  Welcome to " +  StationObj.get(num).stNameObj + "!\n"
+						 	+ "========================================================================================";
 	 		
 	 		JTextArea WelcomeArea = new JTextArea(WelcomeMessage);
 	 		WelcomeArea.setFont(new Font("Monospaced", Font.PLAIN, 20));
 	 		WelcomeArea.setEditable(false);
 	 		WelcomeArea.setOpaque(false);
 	 		
+	 		switch(StationObj.get(num).stFracObj) {
+	 		case "Alterra Corporation": 		 rep = SpaceMap.AlterraRep; break;
+	 		case "Mongolian Independent States": rep = SpaceMap.MISRep; break;
+	 		case "European Coalition":			 rep = SpaceMap.ECRep; break;
+	 		case "DeepRockGalactic":			 rep = SpaceMap.DRGRep; break;
+	 		}// switch "StationObj.get(num).stFracObj"
+	 		
 	 		do {
 	 		 result = JOptionPane.showOptionDialog(null,
-	 				 					 WelcomeMessage,
-	 				 					 StationObj.get(num).stFracObj + "'s " + StationObj.get(num).stTypeObj,
+	 				WelcomeMessage,
+	 				StationObj.get(num).stFracObj + "'s " + StationObj.get(num).stTypeObj + " | Reputation: " + rep,
 	   									 JOptionPane.YES_NO_CANCEL_OPTION,
 	   									 JOptionPane.PLAIN_MESSAGE, 
 	   									 null,
 	   									 optionsSPD,
 	   									 optionsSPD[0]);
 	 		if(result == -1) 
-	 			result = 3; // cancer button
+	 			result = 4; // cancer button
 	 		
 	 		switch(result) {
 	 		case 0: refuel(num); break;
-	 		case 1: 
-	 			
-	 			String message = "==================================\n"
-					+"||  	   STATION MARKET       ||\n"
-					+"==================================\n"
-					+"||  	 " + name.toUpperCase() + "      ||\n"
-					+"==================================\n"
-					+"||  AVAILABLE TRANSACTIONS      ||\n"
-					+"||                              ||\n"
-					+"||  [1] BUY                     ||\n"
-					+"||  [2] SELL                    ||\n"
-					+"||  [3] LEAVE                   ||\n"
-					+"||                              ||\n"
-					+"==================================\n"
-					+"||  STATUS: MARKET ONLINE       ||\n"
-					+"||  TRANSACTION: STATION-TRD-"+rSt1+rSt2+rSt3+"||\r\n"
-					+"==================================\n";
-	 		
-	 		JTextArea area = new JTextArea(message);
-	 		area.setFont(new Font("Monospaced", Font.PLAIN, 20));
-	 		area.setEditable(false);
-	 		area.setOpaque(false);
-
-	 		JOptionPane.showInputDialog(null, area);
-	 			
-	 			break;
-	 		case 2: IntputCheck(name, "ENGINE Mk.2", "STORAGE Mk.2", "HAUL Mk.1", num); break;
-	 		case 3: break;
+	 		case 1:	repair(num); break;
+	 		case 3: IntputCheck(name, "ENGINE Mk.2", "STORAGE Mk.2", "HAUL Mk.1", num); break;
+	 		case 2: break;
+	 		case 4: 
 	 		}// switch "result" 			
-	 	  }while(result != 3); // do{}while
+	 	  }while(result != 4); // do{}while
 	 	}// tradeSPD
+	 	
+	 	
+	 	
+	 	
 	 	
 	 	
 	 	
@@ -574,6 +635,10 @@ public class StationClass {
 	 	}// IntputCheck
 	 	
 
+	 	
+	 	
+	 	
+	 	
 	 	
 
 	 // ========== PurchaseCheck ========== //
@@ -946,12 +1011,12 @@ public class StationClass {
 
 	         case "FUEL TANK Mk.1":
 
-	             if (SpaceMap.fCap == 250) {
+	             if (SpaceMap.fCap == 500) {
 	                 if (SpaceMap.credits >= 950) {
 
 	                     double cost = 0;
 
-	                     SpaceMap.fCap += 250;
+	                     SpaceMap.fCap *= 2;
 
 	                     switch (StationObj.get(num).stFracObj) {
 	                         case "Alterra Corporation": cost = 950 - (950 * (SpaceMap.AlterraRep / 100)); break;
@@ -979,7 +1044,7 @@ public class StationClass {
 
 	         //-------------------------------------------------------------------------------------
 
-	     }
+	     }// switch "upgrades"
 
 	 } // PurchaseCheck
 	 	 	
