@@ -1,6 +1,7 @@
 package Game;
 
 import java.awt.Font;
+import java.util.ArrayList;
 
 import javax.swing.JOptionPane;
 import javax.swing.JTextArea;
@@ -8,11 +9,12 @@ import javax.swing.JTextArea;
 public class SpaceShip {
 	
 	// ========== Attributes ========== //
-	public static boolean hasDrill = false, Autopilot = false;
+	public static boolean hasDrill = false, Autopilot = true;
 	public static int engineCoef = 0, scanLVL = 0, storageCoef = 50, haulDefCoef = 0;
-	public static double Fe = 0, Cu = 0, U = 0, Al = 0, Ti = 0, Chalcopyrite = 0, Chamosite = 0, Esperite = 0, Hydroxyapatite = 0, Langbeinite = 0, Stannite = 0;
+	public static int Fe = 0, Cu = 0, U = 0, Al = 0, Ti = 0, Chalcopyrite = 0, Chamosite = 0, Esperite = 0, Hydroxyapatite = 0, Langbeinite = 0, Stannite = 0;
 	public static int StorageCap = 50;
-	public static int shipStorageHP = 100, shipEngineHP = 100, shipThrustersHP = 100;
+	public static double shipStorageHP = 100, shipEngineHP = 100, shipThrustersHP = 100;
+	public static ArrayList<Integer> mineralsInventory = new ArrayList<>();
 	//public static double shipHP = (shipStorageHP + shipEngineHP + shipThrustersHP) / 3;
 	
 	
@@ -32,12 +34,16 @@ public class SpaceShip {
 											"Hydroxyapatite: " + Hydroxyapatite + "/" + StorageCap + " kg\n" +
 											"Langbeinite: " + Langbeinite + "/" + StorageCap + " kg\n" +
 											"Stannite: " + Stannite + "/" + StorageCap + " kg\n", "Storage", JOptionPane.INFORMATION_MESSAGE);
-											
+	
+	mineralsInventory.clear();
+	
+	mineralsInventory.add(Chalcopyrite);
+	mineralsInventory.add(Chamosite);
+	mineralsInventory.add(Esperite);
+	mineralsInventory.add(Hydroxyapatite);
+	mineralsInventory.add(Langbeinite);
+	mineralsInventory.add(Stannite);										
 	}// InventoryCheck
-	
-	
-	
-	
 	
 	
 	
@@ -47,7 +53,7 @@ public class SpaceShip {
 	
 	// ========== UpgradesCheck ========== // Shows player's upgrades
 	public static void UpgradesCheck() {
-	String strEng = "", strScn = "", strStg = "", stg = "", strHal = "", eng = "", haul = " ";
+	String strEng = "", strScn = "", strStg = "", stg = "", strHal = "", eng = "", haul = "", fcap = "", fcap2 = "";
 	switch(engineCoef) {
 	case 0: strEng = "N/A"; eng = " 0"; break;
 	case 1: strEng = "Mk1"; eng = "40"; break;
@@ -71,7 +77,11 @@ public class SpaceShip {
 	case 15: strHal = "Mk1"; haul = "15"; break;
 	case 30: strHal = "Mk2"; haul = "30"; break;
 	}// switch "haulDefCoef"
-		
+	
+	switch(SpaceMap.fCap) {
+	case 500: fcap = "N/A";  fcap2 = " 500";break;
+	case 1000: fcap = "Mk1"; fcap2 = "1000"; break;
+	}// switch "haulDefCoef"
 		
 	 String str = "==================================\n"
 				 +"||          ~UPGRADES~          ||\n"
@@ -80,9 +90,10 @@ public class SpaceShip {
 				 +"||  [1] ENGINE:      " + strEng + " [-" + eng + "%] ||\n"
 				 +"||  [2] SCANNER:     " + strScn + "        ||\n"
 				 +"||  [3] STORAGE:     " + strStg + " [" + stg + "]  ||\n"
-				 +"||  [4] HAUL:        " + strHal + " [-" + haul + "%] ||\n"
-				 +"||  [5] AUTOPILOT:  " + ((Autopilot) ? " [X]"  + "        ||\n" : " [ ]" + "        ||\n")
-				 +"||  [6] LASER DRILL:" + ((hasDrill) ? " [X]"  + "        ||\n" : " [ ]" + "        ||\n")
+				 +"||  [4] FUEL TANK:   " + fcap + " [" + fcap2 + "] ||\n"
+				 +"||  [5] HAUL:        " + strHal + " [-" + haul + "%] ||\n"
+				 +"||  [6] AUTOPILOT:  " + ((Autopilot) ? " [X]"  + "        ||\n" : " [ ]" + "        ||\n")
+				 +"||  [7] LASER DRILL:" + ((hasDrill) ? " [X]"  + "        ||\n" : " [ ]" + "        ||\n")
 				 +"||                              ||\n"
 				 +"==================================\n";	
 	 

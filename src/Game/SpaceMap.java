@@ -11,7 +11,7 @@ import javax.swing.JOptionPane;
 public class SpaceMap {
 	//================= Variables =================
 	public static int maximum;
-	public static int AlterraRep, ECRep, MISRep, DRGRep;
+	public static double AlterraRep, ECRep, MISRep, DRGRep;
 	public static char Rocket = '^';
 	public static int rX, rY, MapX = 15, MapY = 15;
 	public static char[][] WorldMap, FoW;
@@ -35,7 +35,6 @@ public class SpaceMap {
 		ECRep = rand.nextInt(30)-15;
 		MISRep = rand.nextInt(30)-15;
 		DRGRep = rand.nextInt(30)-15;
-		System.out.print(AlterraRep + " " + ECRep + " " + DRGRep + " " + MISRep);
 		StationClass.loadStations();
 		credits = rand.nextInt(1000) + 506750;
 	    MapGenerating();
@@ -167,7 +166,7 @@ public class SpaceMap {
 		}// switch "r"
 			
 		return character;
-	}//GenerateObject	
+	}// GenerateObject	
 		
 	
 	
@@ -178,6 +177,7 @@ public class SpaceMap {
 	public static double rCTRL() {
 		String wasd;
 		String ctrl;
+		Random rand = new Random();
 		//Random rand = new Random();
 		if(!SpaceShip.Autopilot) {
 			do {
@@ -197,6 +197,8 @@ public class SpaceMap {
 		            rX--;
 		            fuel -= 3.5 - SpaceShip.engineCoef + (10 - (SpaceShip.shipEngineHP / 10));
 		            moved = true;
+		            int x = rand.nextInt(15) + 1;
+		            event(x);
 		        }// if
 		        break;
 
@@ -205,6 +207,8 @@ public class SpaceMap {
 		            rY--;
 		            fuel -= 3.5 - SpaceShip.engineCoef + (10 - (SpaceShip.shipEngineHP / 10));
 		            moved = true;
+		            int x = rand.nextInt(15) + 1;
+		            event(x);
 		        }// if
 		        break;
 
@@ -213,6 +217,8 @@ public class SpaceMap {
 		            rX++;
 		            fuel -= 3.5 - SpaceShip.engineCoef + (10 - (SpaceShip.shipEngineHP / 10));
 		            moved = true;
+		            int x = rand.nextInt(15) + 1;
+		            event(x);
 		        }// if
 		        break;
 
@@ -221,6 +227,8 @@ public class SpaceMap {
 		            rY++;
 		            fuel -= 3.5 - SpaceShip.engineCoef + (10 - (SpaceShip.shipEngineHP / 10));
 		            moved = true;
+		            int x = rand.nextInt(15) + 1;
+		            event(x);
 		        }// if
 		        break;
 
@@ -267,7 +275,10 @@ public class SpaceMap {
 			            rX--;
 			            fuel -= 2.5 - SpaceShip.engineCoef + (10 - (SpaceShip.shipEngineHP / 10));
 			            moved = true;
+			            int x = rand.nextInt(15) + 1;
+			            event(x);
 			        }// if
+			        revealMap(WorldMap, FoW);
 			        break;
 
 			    case 'a':
@@ -275,6 +286,9 @@ public class SpaceMap {
 			            rY--;
 			            fuel -= 2.5 - SpaceShip.engineCoef + (10 - (SpaceShip.shipEngineHP / 10));
 			            moved = true;
+			            int x = rand.nextInt(15) + 1;
+			            event(x);
+			            revealMap(WorldMap, FoW);
 			        }// if
 			        break;
 
@@ -283,6 +297,9 @@ public class SpaceMap {
 			            rX++;
 			            fuel -= 2.5 - SpaceShip.engineCoef + (10 - (SpaceShip.shipEngineHP / 10));
 			            moved = true;
+			            int x = rand.nextInt(15) + 1;
+			            event(x);
+			            revealMap(WorldMap, FoW);
 			        }// if
 			        break;
 
@@ -291,6 +308,9 @@ public class SpaceMap {
 			            rY++;
 			            fuel -= 2.5 - SpaceShip.engineCoef + (10 - (SpaceShip.shipEngineHP / 10));
 			            moved = true;
+			            int x = rand.nextInt(15) + 1;
+			            event(x);
+			            revealMap(WorldMap, FoW);
 			        }// if
 			        break;
 
@@ -326,7 +346,7 @@ public class SpaceMap {
 	
 	
 	
-	//================= ShowInfo =================// Opens the main menu up
+	//================= ShowInfo =================// Opens the main menu
 	public static void ShowInfo() {
 		
 		for (int i = 0; i < PlanetGeneration.planetObj.size(); i++) {
@@ -395,44 +415,36 @@ public class SpaceMap {
 
 	//================= mapPrint =================// Prints the map
 	public static void mapPrint(char[][] arr, char[][] fog) {
-		System.out.println("\n".repeat(WorldMap.length));
+		System.out.println("\n".repeat(WorldMap.length));		
 		System.out.println("--".repeat(WorldMap.length));
 		
 		 for (int i = 0; i < fog.length; i++) {
-
 		        for (int j = 0; j < fog[i].length; j++) {
-
 		            if (i == rX && j == rY) {
-
 		                System.out.print(Rocket + " ");
-
 		            } else {
-
 		                System.out.print(fog[i][j] + " ");
 		                fog[rX][rY] = arr[rX][rY];
 		            }
-		        }
-
+		        }// j < fog[i].length
 		        System.out.print("|\n");
-		    }
-
+		    }// i < fog.length
 	    System.out.println("--".repeat(WorldMap.length));	
 	}//mapPrint
 	
 	
+	
+	
+	
 	// ========== revealMap ========== // reveals the map
 	public static void revealMap(char[][] arr, char[][] fog) {
-
 	    int radius = SpaceShip.scanLVL + 1;
-
 	    for (int i = -radius; i <= radius; i++) {
 	        for (int j = -radius; j <= radius; j++) {
-
 	            int x = rX + i;
 	            int y = rY + j;
-
 	            if (x >= 0 && x < MapX &&y >= 0 && y < MapY) {
-	                fog[x][y] = arr[x][y];
+	            fog[x][y] = arr[x][y];
 	            }// if
 	        }// j <= radius
 	    }// i <= radius
@@ -443,17 +455,14 @@ public class SpaceMap {
 	
 	
 	
-	
 	//================= VirknesParbaude =================// Checks the input
 	public static String VirknesParbaude() {
 		System.out.println();
-		 String dati = scan.next();
-
+		String dati = scan.next();
 			    if (!dati.matches("^[a-zA-Z0-9]*$")) {
 			           System.out.println("invalid input");
 			    }
 			return dati;
-			
 	 }//VirknesParbaude
 	
 	
@@ -461,40 +470,79 @@ public class SpaceMap {
 	
 	
 	//================= pAction =================// Shows planet activities
-	public static void pAction() {
-	    Object[] options = {"Scan", "Mine", "Continue exploration"};
-	    int selectedPlanet;
-	    do {
-	    selectedPlanet = JOptionPane.showOptionDialog(
-		        null,
-		        "Options",
-		        "Planet discovered!",
-		        JOptionPane.DEFAULT_OPTION,
-		        JOptionPane.QUESTION_MESSAGE,
-		        null,
-		        options,
-		        options[0]
-		    );
 
-	    if (selectedPlanet == 0) {
-	    	switch(SpaceShip.scanLVL) {
-	    	case 0: JOptionPane.showMessageDialog(null, "Buy a scanner first!", "Warning", JOptionPane.WARNING_MESSAGE); break;
-	    		default: PlanetGeneration.pg(WorldMap, rX, rY);
-	    	}// switch "SpaceShip.scanLVL" 
-	        
-	    } else if (selectedPlanet == 1){
-	    	if(!SpaceShip.hasDrill) {
-	    		JOptionPane.showMessageDialog(null, "Buy a drill first!", "Warning", JOptionPane.WARNING_MESSAGE);
-	    	} else if(SpaceShip.hasDrill && SpaceShip.scanLVL == 2){
-	    		JOptionPane.showMessageDialog(null, "Drooling");
-	    	}// if...else
-	    	
-	    } else if(selectedPlanet == 2){
-	        JOptionPane.showMessageDialog(null, "Continuing exploration...");
-	        //rCTRL();
-	    }// if...else if...else
-	   }while(selectedPlanet!=2);
-	}//pAction
+	public static void pAction() {
+	
+	    Object[] options = {
+	        "Scan",
+	        "Mine",
+	        "Continue exploration"
+	    };
+	
+	    int selectedPlanet;
+	
+	    do {
+	
+	        selectedPlanet = JOptionPane.showOptionDialog(
+	            null,
+	            "Choose an activity:",
+	            "Planet discovered!",
+	            JOptionPane.DEFAULT_OPTION,
+	            JOptionPane.QUESTION_MESSAGE,
+	            null,
+	            options,
+	            options[0]
+	        );
+	
+	        // Cancel 
+	        if (selectedPlanet == -1) {
+	            selectedPlanet = 2;
+	        }
+	
+	        // SCAN
+	        if (selectedPlanet == 0) {
+	            switch (SpaceShip.scanLVL) {
+	                case 0:JOptionPane.showMessageDialog(null, "Buy a scanner first!","Warning",
+	                    							  JOptionPane.WARNING_MESSAGE);break;
+	                default: PlanetGeneration.pg(WorldMap, rX, rY);break;
+	            }// switch "SpaceShip.scanLVL"
+	        }// if selectedPlanet == 0
+	
+	     // MINE
+	        else if (selectedPlanet == 1) {
+
+	            if (!SpaceShip.hasDrill) {
+	                JOptionPane.showMessageDialog(null, "Buy a drill first!", "Warning",JOptionPane.WARNING_MESSAGE);
+
+	            } else if (SpaceShip.scanLVL != 2) {
+	                JOptionPane.showMessageDialog(null, "Scan the planet first!", "Warning",JOptionPane.WARNING_MESSAGE);
+
+	            } else {
+
+	                int index = (rX * 100) + rY;
+
+	                if (PlanetGeneration.planetObj == null || index < 0 || PlanetGeneration.planetObj.get(index) == null) {
+
+	                    JOptionPane.showMessageDialog(null, "Planet not found!", "Mining", JOptionPane.WARNING_MESSAGE);
+
+	                } else if (PlanetGeneration.planetObj.get(index).resources == null || PlanetGeneration.planetObj.get(index).resources.length == 0) {
+
+	                    JOptionPane.showMessageDialog(null, "No resources available on this planet!", "Mining", JOptionPane.INFORMATION_MESSAGE);
+
+	                } else {
+	                    PlanetGeneration.Mine(PlanetGeneration.planetObj.get(index).resources);
+	                }
+	            }
+	        }
+	
+	        // CONTINUE EXPLORATION
+	        else if (selectedPlanet == 2) {
+	
+	            //JOptionPane.showMessageDialog(null, "Continuing exploration...");
+	        }
+	    } while (selectedPlanet != 2);
+	
+	}// pAction
 
 	
 	
@@ -525,14 +573,30 @@ public class SpaceMap {
 	
 	
 	// ========== event ========== // Generates a random event if you're lucky enough
-	private static void event(int x, char[][] arr) {
-		if(x == 1 && arr[rX][rY] == Bstar || x == 1 && arr[rX][rY] != star || x == 1 && arr[rX][rY] != ' ') {
+	private static void event(int x) {
+		if(x == 1 && WorldMap[rX][rY] == Bstar || x == 1 && WorldMap[rX][rY] == star || x == 1 && WorldMap[rX][rY] == ' ') {
 			Random rand = new Random();
 			x = rand.nextInt(8) + 1;
 			
 			switch(x) {
 			case 1:
-				//Астероидное поле
+				String asteroid;
+				String[] option = {"Fly through the field", "Try to avoid the asteroids"};
+				asteroid = (String) JOptionPane.showInputDialog(null, "You got in an asteroid field!", "Warning", JOptionPane.WARNING_MESSAGE, null, option, option[0]);
+				
+				if(asteroid.equals("Fly through the field")) {
+					int x1 = rand.nextInt(3);
+					switch(x1) {
+					default: JOptionPane.showMessageDialog(null, "Success!"); break;
+					case 1: JOptionPane.showMessageDialog(null, "Fail! The engine was damaged!","Failure!", JOptionPane.PLAIN_MESSAGE); SpaceShip.shipEngineHP -= (15 - ((SpaceShip.haulDefCoef) / 100 * 15)); break;
+					}// switch "x1"
+				} else {
+					int x1 = rand.nextInt(3);
+					switch(x1) {
+					default: JOptionPane.showMessageDialog(null, "You succesfully passed the asteroids!"); break;
+					case 1: JOptionPane.showMessageDialog(null, "Fail! The chosen route wasn't short!","Failure!", JOptionPane.PLAIN_MESSAGE); fuel -= (50 - ((SpaceShip.engineCoef) / 100 * 15)); break;
+					}// switch "x1"
+				}// if...else
 				break;
 			case 2:
 				//Космический мусор
@@ -553,7 +617,7 @@ public class SpaceMap {
 				//Патруль одной из фракций
 				break;
 			case 8:
-				//Неисправный торговый корабль
+				//
 				break;
 			case 9:
 				//

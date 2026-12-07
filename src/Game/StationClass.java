@@ -125,20 +125,20 @@ public class StationClass {
 	 	private static void refuel(int num) {
 	 		
 	 	    double cost = (SpaceMap.fCap - SpaceMap.fuel) * fuelCostPerUnit;
-	 	    
+	 	    double u = 0;
+	 	    System.out.println(cost);
 	 	    switch(StationObj.get(num).stFracObj) {
-			case "Alterra Corporation": cost = cost - (cost * (SpaceMap.AlterraRep/100)); break;
-			case "Mongolian Independent States": cost = cost - (cost * (SpaceMap.MISRep/100)); break;
-			case "European Coalition": cost = cost - (cost * (SpaceMap.ECRep/100)); break;
-			case "DeepRockGalactic": cost = cost - (cost * (SpaceMap.DRGRep/100)); break;
+			case "Alterra Corporation": cost = cost - (cost * (SpaceMap.AlterraRep/100)); u = (SpaceMap.AlterraRep * -1); break;
+			case "Mongolian Independent States": cost = cost - (cost * (SpaceMap.MISRep/100)); u = (SpaceMap.MISRep * -1); break;
+			case "European Coalition": cost = cost - (cost * (SpaceMap.ECRep/100)); u = (SpaceMap.ECRep * -1); break;
+			case "DeepRockGalactic": cost = cost - (cost * (SpaceMap.DRGRep/100)); u = (SpaceMap.DRGRep * -1);  break;
 			}// switch
 	 	  
 	 	    if (SpaceMap.credits >= cost) {
 	 	    	
 	 	        SpaceMap.credits -= cost;
 	 	        SpaceMap.fuel = SpaceMap.fCap;
-	 	        JOptionPane.showMessageDialog(null, "Ship refueled for " + cost + " credits!");
-	 	        
+	 	        JOptionPane.showMessageDialog(null, "Ship refueled for " + cost + " (" + u + "%) credits!");
 	 	    } else {
 	 	    	
 	 	        JOptionPane.showMessageDialog(null,"Not enough credits!");
@@ -261,7 +261,8 @@ public class StationClass {
 	 			    "Spaceship",
 	 			    "Leave"
 	 			};
-	 		int result, rep = 0;
+	 		int result;
+	 		double rep = 0;
 	 		String WelcomeMessage =  "========================================================================================\n"
 						 	+ "                                    																		  Welcome to " +  StationObj.get(num).stNameObj + "!\n"
 						 	+ "========================================================================================";
@@ -331,7 +332,8 @@ public class StationClass {
 	 			    "Spaceship",
 	 			    "Leave"
 	 			};
-	 		int result, rep = 0;
+	 		int result;
+	 		double rep = 0;
 	 		String WelcomeMessage =  "========================================================================================\n"
 						 	+ "                                    																		  Welcome to " +  StationObj.get(num).stNameObj + "!\n"
 						 	+ "========================================================================================";
@@ -404,7 +406,8 @@ public class StationClass {
 	 			    "Spaceship",
 	 			    "Leave"
 	 			};
-	 		int result, rep = 0;
+	 		int result;
+	 		double rep = 0;
 	 		String WelcomeMessage =  "========================================================================================\n"
 						 	+ "                                    																		  Welcome to " +  StationObj.get(num).stNameObj + "!\n"
 						 	+ "========================================================================================";
@@ -473,11 +476,13 @@ public class StationClass {
 	 		Object[] optionsMin = {
 	 			    "Refuel",
 	 				"Trade",
+	 				"Deconstruct materials",
 	 			    "Missions",
 	 			    "Spaceship",
 	 			    "Leave"
 	 			};
-	 		int result, rep = 0;
+	 		int result;
+	 		double rep = 0;
 	 		String WelcomeMessage =  "========================================================================================\n"
 						 	+ "                                    																		  Welcome to " +  StationObj.get(num).stNameObj + "!\n"
 						 	+ "========================================================================================";
@@ -504,7 +509,7 @@ public class StationClass {
 	   									optionsMin,
 	   									optionsMin[0]);
 	 		if(result == -1) 
-	 			result = 4; // cancer button
+	 			result = 5; // cancer button
 	 		
 	 		switch(result) {
 	 		case 0: refuel(num); break;
@@ -531,11 +536,12 @@ public class StationClass {
 	 		area.setOpaque(false);
 	 		JOptionPane.showInputDialog(null, area);
 	 		break;
-	 		case 2: break;
-	 		case 3: IntputCheck(name, "LASER DRILL", "SCANNER Mk.2", "STORAGE Mk.2", num); break;
-	 		case 4: break;
+	 		case 2: Minerals.deconstruct(); break;
+	 		case 3://missions break;
+	 		case 4: IntputCheck(name, "LASER DRILL", "SCANNER Mk.2", "STORAGE Mk.2", num); break;
+	 		case 5: break;
 	 		}// switch "result" 			
-	 	  }while(result != 4); // do{}while
+	 	  }while(result != 5); // do{}while
 	 	}// tradeMin
 	 	//------------------------------------------------------------------------------------------------------------------------------// Shipyard
 	 	private static void tradeSPD(String name, int num) {
@@ -547,7 +553,8 @@ public class StationClass {
 	 			    "Spaceship",
 	 			    "Leave"
 	 			};
-	 		int result, rep = 0;
+	 		int result;
+	 		double rep = 0;
 	 		String WelcomeMessage =  "========================================================================================\n"
 						 	+ "                                    																		  Welcome to " +  StationObj.get(num).stNameObj + "!\n"
 						 	+ "========================================================================================";

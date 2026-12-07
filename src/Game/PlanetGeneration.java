@@ -14,7 +14,7 @@ import javax.swing.JOptionPane;
 
 public class PlanetGeneration {
 
-	// ================= Attributes ================= //
+	// ========== Attributes ========== //
 	static ArrayList<String> planetsName = new ArrayList<>();
 	static ArrayList<String> MoonName = new ArrayList<>();
 	static ArrayList<PlanetGeneration>  planetObj = new ArrayList<>();
@@ -27,7 +27,7 @@ public class PlanetGeneration {
 	
 	
 	
-	// ================= PlanetGeneration constructor ================= // New planet generation without moon/-s and resources
+	// ========== PlanetGeneration constructor ========== // New planet generation without moon/-s and resources
 	PlanetGeneration(String name, String type, String size, String rings, String rotation, int moons, String weather, int ajdi){
 		pNameObj = name;
 		pTypeObj = type;
@@ -40,24 +40,24 @@ public class PlanetGeneration {
 	}// PlanetGeneration constructor
 	
 	
-	// ================= PlanetGeneration constructor ================= // New planet generation with moon/-s and resources
-		PlanetGeneration(String name, String type, String size, String rings, String rotation, int moons, String weather, int ajdi, Object[] arr){
-			pNameObj = name;
-			pTypeObj = type;
-			pSizeObj = size;
-			pRingObj = rings;
-			pRotObj = rotation;
-			pMoonQuanObj = moons;
-			pWeatherObj = weather;
-			id = ajdi;
-			resources = arr;
-		}// PlanetGeneration constructor
+	// ========== PlanetGeneration constructor ========== // New planet generation with moon/-s and resources
+	PlanetGeneration(String name, String type, String size, String rings, String rotation, int moons, String weather, int ajdi, Object[] arr){
+		pNameObj = name;
+		pTypeObj = type;
+		pSizeObj = size;
+		pRingObj = rings;
+		pRotObj = rotation;
+		pMoonQuanObj = moons;
+		pWeatherObj = weather;
+		id = ajdi;
+		resources = arr;
+	}// PlanetGeneration constructor
 	
 	
 	
 	
 		
-	// ================= loadPlanets ================= //
+	// ========== loadPlanets ========== //
 	public static void loadPlanets() {
 
 	    try (InputStream is = PlanetGeneration.class.getResourceAsStream("/resources_names/pName.txt")) {
@@ -89,7 +89,7 @@ public class PlanetGeneration {
 	
 	
 	
-	// ================= loadMoons ================= // 
+	// ========== loadMoons ========== // 
 	public static void loadMoons() {
 
 	    try (InputStream is = PlanetGeneration.class.getResourceAsStream("/resources_names/pMoonName.txt")) {
@@ -117,7 +117,7 @@ public class PlanetGeneration {
 	
 	
 	
-	//========== emptyAnArrays ==========// Make an array to fill it with planets 
+	// ========== emptyAnArrays ========== // Make an array to fill it with planets 
     public static void emptyAnArrays() {
     	
     	if (planetObj.isEmpty()) {
@@ -140,25 +140,21 @@ public class PlanetGeneration {
     
     
     
-  //================= pg ================= //
+    // ========== pg ========== //
     public static void pg(char[][] arr, int i, int j) {
-    	
     	int pID = (i*100)+j, moonsP;
     	String weatherP, sizePlanet;    	
     	
-    	
     	if (planetsName.isEmpty()) {
-    	    JOptionPane.showMessageDialog(
-    	        null,
-    	        "No planets loaded! Check pName.txt"
-    	    );
+    	    JOptionPane.showMessageDialog(null,"No planets loaded! Check pName.txt");
     	    return;
-    	}
-    	String[] pType2 = {"Terrestrial planet", "Gas giant", "Ice giant", "Gas dwarf", "Dwarf planet"};
-		String[] pRings2 = {"No rings", "Has rings"};
+    	}// if .isEmpty()
+    	
+    	String[] pType2     = {"Terrestrial planet", "Gas giant", "Ice giant", "Gas dwarf", "Dwarf planet"};
+		String[] pRings2    = {"No rings", "Has rings"};
 		String[] pRotation2 = {"Fast rotation", "Moderate rotation", "Slow rotation"};
-		String[] pWeather2 = {"Extremely cold", "Strong winds", "Storm", "Winds", "No winds and storm", "No storm", "Temperate temperature", "Extremely hot"};
-		String[] minerals = {"Cryolite", "Chrysoprase", "Hydroxyapatite", "Polyhalite", "Sphalerite", "Triphylite", "Chalcopyrite"};
+		String[] pWeather2  = {"Extremely cold", "Strong winds", "Storm", "Winds", "No winds and storm", "No storm", "Temperate temperature", "Extremely hot"};
+		String[] minerals 	= {"Chalcopyrite", "Chamosite", "Esperite", "Hydroxyapatite", "Langbeinite", "Stannite"};
 	    if (arr[i][j] == SpaceMap.planet && planetObj.get(pID) == null && SpaceShip.scanLVL == 1) {  // if scanner's lvl is 1
 		  
 				Random rand = new Random();
@@ -209,7 +205,7 @@ public class PlanetGeneration {
 					      int r6 = rand.nextInt(pWeather2.length);
 					      weatherP = pWeather2[r6];
 						  
-					      }				    
+					      }// if .equals("Ice giant")				    
 					      
 					      PlanetGeneration planet = new PlanetGeneration(planetsName.get(r), pType2[r1], sizePlanet, pRings2[r3], pRotation2[r4], moonsP, weatherP, pID);
 					      planetObj.set(pID, planet);
@@ -229,6 +225,7 @@ public class PlanetGeneration {
 							 
 								  int r1 = rand.nextInt(pType2.length);
 								  int r2;
+								  
 							      if(pType2[r1].equals("Terrestrial planet")) {
 							    	   r2 = rand.nextInt(8500)+4500;
 							    	  sizePlanet = r2 + " km";
@@ -245,7 +242,7 @@ public class PlanetGeneration {
 							    	   r2 = rand.nextInt(93500)+49500;
 							    	  sizePlanet = r2 + " km";
 							    	  
-							      }
+							      }// if...else if...else if...else
 							    
 							    //planet rings  
 							      int r3 = rand.nextInt(pRings2.length);
@@ -254,7 +251,6 @@ public class PlanetGeneration {
 							      
 							    //planet rotation  
 							      int r4 = rand.nextInt(pRotation2.length);
-							     // pRotation.add(pRotation2[r4]);
 							        
 							      
 							    //planet moons  
@@ -265,6 +261,7 @@ public class PlanetGeneration {
 							      
 							    //planet weather
 							      if(pType2[r1].equals("Ice giant")) {
+							    	  
 							      int r6 = rand.nextInt(pWeather2.length-3)+1;
 							      weatherP = pWeather2[r6] + ", " + pWeather2[0];
 							      
@@ -272,7 +269,7 @@ public class PlanetGeneration {
 							      int r6 = rand.nextInt(pWeather2.length);
 							      weatherP = pWeather2[r6];
 								  
-							      }
+							      }// if .equals("Ice giant")
 							      
 							    //---------------------------------------------------
 							        String[] mColor = {"Gray", "Blue", "Red", "Yellow", "Purple", "Gray and Red gradients", "Gray and Blue gradients", "Gray and Yellow gradients", "Gray and Purple gradients", 
@@ -346,7 +343,7 @@ public class PlanetGeneration {
     
     
     
-  //================= showInfo ================= //
+  // ========== showInfo ========== //
     public static void showInfo(int num) {
     	
     	if(planetObj.get(num).pMoonQuanObj != 0 && moons.get(num) != null && planetObj.get(num).resources.length > 0) {
@@ -361,13 +358,13 @@ public class PlanetGeneration {
     		JOptionPane.showMessageDialog(null, moons.get(num), "Planet moons", JOptionPane.PLAIN_MESSAGE);
     	} else if(planetObj.get(num).resources != null && planetObj.get(num).resources.length > 0){
     		JOptionPane.showMessageDialog(null, "Name: " + planetObj.get(num).pNameObj + 
-					"\nType: " + planetObj.get(num).pTypeObj +
-					"\nSize: " + planetObj.get(num).pSizeObj + 
-					"\nRings: " + planetObj.get(num).pRingObj +
-					"\nRotation: " + planetObj.get(num).pRotObj + 
-					"\nMoons: " + planetObj.get(num).pMoonQuanObj + 
-					"\nWeather: " + planetObj.get(num).pWeatherObj + 
-					"\nFounded minerals: " + Minerals.showArray(planetObj.get(num).resources), "Planet scan", JOptionPane.PLAIN_MESSAGE);
+												"\nType: " + planetObj.get(num).pTypeObj +
+												"\nSize: " + planetObj.get(num).pSizeObj + 
+												"\nRings: " + planetObj.get(num).pRingObj +
+												"\nRotation: " + planetObj.get(num).pRotObj + 
+												"\nMoons: " + planetObj.get(num).pMoonQuanObj + 
+												"\nWeather: " + planetObj.get(num).pWeatherObj + 
+												"\nFounded minerals: " + Minerals.showArray(planetObj.get(num).resources), "Planet scan", JOptionPane.PLAIN_MESSAGE);
     	} else {
     		JOptionPane.showMessageDialog(null, "Name: " + planetObj.get(num).pNameObj + 
     											"\nType: " + planetObj.get(num).pTypeObj +
@@ -386,22 +383,67 @@ public class PlanetGeneration {
     
     
     
-    
-    
-    
-    
-    
-    
-    
-    
-  // ================= select ================= //
-    public static void select() {
+    // ========== Mine ========== //
+    public static void Mine(Object[] resources) {
 
+        String str = "Mined resources:\n";
+        Random mineral = new Random();
+        //System.out.println("Resources count: " + resources.length);
+        for (int i = 0; i < resources.length; i++) {
+
+            Minerals min = (Minerals) resources[i];
+            
+            switch (min.mineralName) {
+
+                case "Chalcopyrite":
+                    int x = mineral.nextInt(3) + 1;
+                    SpaceShip.Chalcopyrite += x;
+                    str += "Chalcopyrite " + x + " kg\n";
+                    break;
+
+                case "Chamosite":
+                    int x2 = mineral.nextInt(4) + 1;
+                    SpaceShip.Chamosite += x2;
+                    str += "Chamosite " + x2 + " kg\n";
+                    break;
+
+                case "Esperite":
+                    int x3 = mineral.nextInt(1) + 1;
+                    SpaceShip.Esperite += x3;
+                    str += "Esperite " + x3 + " kg\n";
+                    break;
+
+                case "Hydroxyapatite":
+                    int x4 = mineral.nextInt(2) + 1;
+                    SpaceShip.Hydroxyapatite += x4;
+                    str += "Hydroxyapatite " + x4 + " kg\n";
+                    break;
+
+                case "Langbeinite":
+                    int x5 = mineral.nextInt(2) + 1;
+                    SpaceShip.Langbeinite += x5;
+                    str += "Langbeinite " + x5 + " kg\n";
+                    break;
+
+                case "Stannite":
+                    SpaceShip.Stannite += 1;
+                    str += "Stannite 1 kg\n";
+                    break;
+            }// switch "min.mineralName"
+        }// i
+
+        JOptionPane.showMessageDialog(null, str, "Resources", JOptionPane.INFORMATION_MESSAGE);
+    }// Mine
+    
+    
+     
+    
+  // ========== select ========== //
+    public static void select() {
         ArrayList<String> SMTH = new ArrayList<>();
         ArrayList<Integer> IDs = new ArrayList<>();
 
         for (int i = 0; i < planetObj.size(); i++) {
-
             if (planetObj.get(i) != null) {
 
                 SMTH.add(planetObj.get(i).pNameObj
@@ -410,12 +452,12 @@ public class PlanetGeneration {
 
                 IDs.add(i);
             }// if
-        }// if
+        }// i < planetObj.size()
 
         if (SMTH.isEmpty()) {
             JOptionPane.showMessageDialog(null, "No scanned planets!");
             return;
-        }// if
+        }// if .isEmpty()
 
         String selected = (String) JOptionPane.showInputDialog(
             null,
