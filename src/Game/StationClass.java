@@ -178,7 +178,7 @@ public class StationClass {
 	   					SpaceShip.shipThrustersHP = 100;
 	   					SpaceShip.shipEngineHP = 100;
 	   					SpaceShip.shipStorageHP = 100;
-	   					SpaceMap.credits += cost;
+	   					SpaceMap.credits -= cost;
 	   				} else {
 	   					JOptionPane.showMessageDialog(null,"Not enough credits!");
 	   				}// if...else if()...else
@@ -258,6 +258,7 @@ public class StationClass {
 	 			    "Refuel",
 	 				"Sell",
 	 			    "Missions",
+	 			    "Complete the mission",
 	 			    "Spaceship",
 	 			    "Leave"
 	 			};
@@ -293,34 +294,18 @@ public class StationClass {
 	 		
 	 		switch(result) {
 	 		case 0: refuel(num); break;
-	 		case 3: IntputCheck(name, "ENGINE Mk.1", "STORAGE Mk.1", "HAUL Mk.1", num); break;
-	 		case 2: break;
-	 		case 1: 
-	 			
-	 			String Upgrades = "==================================\n"
-	 							 +"||  	   STATION MARKET       ||\n"
-	 							 +"==================================\n"
-	 							 +"||  	 " + name.toUpperCase() + "      ||\n"
-	 							 +"==================================\n"
-	 							 +"||  AVAILABLE TRANSACTIONS      ||\n"
-	 							 +"||                              ||\n"
-	 							 +"||  [1] BUY                     ||\n"
-	 							 +"||  [2] SELL                    ||\n"
-	 							 +"||  [3] LEAVE                   ||\n"
-	 							 +"||                              ||\n"
-	 							 +"==================================\n"
-	 							 +"||  STATUS: MARKET ONLINE       ||\n"
-	 							 +"||  TRANSACTION: STATION-TRS-"+rSt1+rSt2+rSt3+"||\r\n"
-	 							 +"==================================\n";
-		 		
-		 		JTextArea Upgradesarea = new JTextArea(Upgrades);
-		 		Upgradesarea.setFont(new Font("Monospaced", Font.PLAIN, 20));
-		 		Upgradesarea.setEditable(false);
-		 		Upgradesarea.setOpaque(false);
+	 		case 4: IntputCheck(name, "ENGINE Mk.1", "STORAGE Mk.1", "HAUL Mk.1", num); break;
+	 		case 3: 
+	 			int mission = selectMission();
+        		if (mission == -1) break; // cancer button   		
+        		SpaceMap.Missions.get(mission).missionCheck(SpaceMap.rX * 100 + SpaceMap.rY, SpaceShip.Passangers);
+        		SpaceMap.Missions.remove(mission);	
 	 			break;
-	 		case 4: break;
+	 		case 1: break;
+	 		case 2: SpaceMap.Missions.add(Mission(StationObj.get(num).stFracObj));
+	 		case 5: break;
 	 		}// switch "result" 			
-	 	  }while(result != 4); // do{}while
+	 	  }while(result != 5); // do{}while
 	 	}// tradeCiv
 	 	//------------------------------------------------------------------------------------------------------------------------------// Military outpost
 	 	private static void tradeMil(String name, int num) {
@@ -329,6 +314,7 @@ public class StationClass {
 	 			    "Refuel",
 	 				"Sell",
 	 			    "Missions",
+	 			    "Complete the mission",
 	 			    "Spaceship",
 	 			    "Leave"
 	 			};
@@ -364,37 +350,17 @@ public class StationClass {
 	 		
 	 		switch(result) {
 	 		case 0: refuel(num); break;
-	 		case 1: 
-	 			
-	 			String message = "==================================\n"
-					+"||  	   STATION MARKET       ||\n"
-					+"==================================\n"
-					+"||  	 " + name.toUpperCase() + "      ||\n"
-					+"==================================\n"
-					+"||  AVAILABLE TRANSACTIONS      ||\n"
-					+"||                              ||\n"
-					+"||  [1] BUY                     ||\n"
-					+"||  [2] SELL                    ||\n"
-					+"||  [3] LEAVE                   ||\n"
-					+"||                              ||\n"
-					+"==================================\n"
-					+"||  STATUS: MARKET ONLINE       ||\n"
-					+"||  TRANSACTION: STATION-TRD-"+rSt1+rSt2+rSt3+"||\r\n"
-					+"==================================\n";
-	 		
-	 		JTextArea area = new JTextArea(message);
-	 		area.setFont(new Font("Monospaced", Font.PLAIN, 20));
-	 		area.setEditable(false);
-	 		area.setOpaque(false);
-
-	 		JOptionPane.showInputDialog(null, area);
-	 			
-	 			break;
-	 		case 2: break;
-	 		case 3: IntputCheck(name, "ENGINE Mk.2", "FUEL TANK Mk.1", "HAUL Mk.2", num); break;
-	 		case 4: break;
+	 		case 1: break;
+	 		case 2: SpaceMap.Missions.add(Mission(StationObj.get(num).stFracObj)); break;
+	 		case 3: int mission = selectMission();
+		    		if (mission == -1) break; // cancer button   		
+		    		SpaceMap.Missions.get(mission).missionCheck(SpaceMap.rX * 100 + SpaceMap.rY, SpaceShip.Passangers);
+		    		SpaceMap.Missions.remove(mission);	
+		 			break;
+	 		case 4: IntputCheck(name, "ENGINE Mk.2", "FUEL TANK Mk.1", "HAUL Mk.2", num); break;
+	 		case 5: break;
 	 		}// switch "result" 			
-	 	  }while(result != 4); // do{}while
+	 	  }while(result != 5); // do{}while
 	 	}// tradeMil
 	 	//------------------------------------------------------------------------------------------------------------------------------// Scientific outpost
 	 	private static void tradeSci(String name, int num) {
@@ -403,6 +369,7 @@ public class StationClass {
 	 			    "Refuel",
 	 				"Sell",
 	 			    "Missions",
+	 			    "Complete the mission",
 	 			    "Spaceship",
 	 			    "Leave"
 	 			};
@@ -438,37 +405,17 @@ public class StationClass {
 	 		
 	 		switch(result) {
 	 		case 0: refuel(num); break;
-	 		case 1: 
-	 			
-	 			String message = "==================================\n"
-					+"||  	   STATION MARKET       ||\n"
-					+"==================================\n"
-					+"||  	 " + name.toUpperCase() + "      ||\n"
-					+"==================================\n"
-					+"||  AVAILABLE TRANSACTIONS      ||\n"
-					+"||                              ||\n"
-					+"||  [1] BUY                     ||\n"
-					+"||  [2] SELL                    ||\n"
-					+"||  [3] LEAVE                   ||\n"
-					+"||                              ||\n"
-					+"==================================\n"
-					+"||  STATUS: MARKET ONLINE       ||\n"
-					+"||  TRANSACTION: STATION-TRD-"+rSt1+rSt2+rSt3+"||\r\n"
-					+"==================================\n";
-	 		
-	 		JTextArea area = new JTextArea(message);
-	 		area.setFont(new Font("Monospaced", Font.PLAIN, 20));
-	 		area.setEditable(false);
-	 		area.setOpaque(false);
-
-	 		JOptionPane.showInputDialog(null, area);
-	 			
-	 			break;
-	 		case 2: break;
-	 		case 3: IntputCheck(name, "ENGINE Mk.2", "SCANNER Mk.1", "AUTOPILOT", num); break;
-	 		case 4: break;
+	 		case 1: break;
+	 		case 2: SpaceMap.Missions.add(Mission(StationObj.get(num).stFracObj)); break;
+	 		case 3: int mission = selectMission();
+		    		if (mission == -1) break; // cancer button   		
+		    		SpaceMap.Missions.get(mission).missionCheck(SpaceMap.rX * 100 + SpaceMap.rY, SpaceShip.Passangers);
+		    		SpaceMap.Missions.remove(mission);	
+		 			break;
+	 		case 4: IntputCheck(name, "ENGINE Mk.2", "SCANNER Mk.1", "AUTOPILOT", num); break;
+	 		case 5: break;
 	 		}// switch "result" 			
-	 	  }while(result != 4); // do{}while
+	 	  }while(result != 5); // do{}while
 	 	}// tradeSci
 	 	//------------------------------------------------------------------------------------------------------------------------------// Mining outpost
 	 	private static void tradeMin(String name, int num) {
@@ -478,6 +425,7 @@ public class StationClass {
 	 				"Sell",
 	 				"Deconstruct materials",
 	 			    "Missions",
+	 			    "Complete the mission",
 	 			    "Spaceship",
 	 			    "Leave"
 	 			};
@@ -513,35 +461,18 @@ public class StationClass {
 	 		
 	 		switch(result) {
 	 		case 0: refuel(num); break;
-	 		case 1:// trade 
-	 			String message = "==================================\n"
-					+"||  	   STATION MARKET       ||\n"
-					+"==================================\n"
-					+"||  	 " + name.toUpperCase() + "      ||\n"
-					+"==================================\n"
-					+"||  AVAILABLE TRANSACTIONS      ||\n"
-					+"||                              ||\n"
-					+"||  [1] BUY                     ||\n"
-					+"||  [2] SELL                    ||\n"
-					+"||  [3] LEAVE                   ||\n"
-					+"||                              ||\n"
-					+"==================================\n"
-					+"||  STATUS: MARKET ONLINE       ||\n"
-					+"||  TRANSACTION: STATION-TRD-"+rSt1+rSt2+rSt3+"||\r\n"
-					+"==================================\n";
-	 		
-	 		JTextArea area = new JTextArea(message);
-	 		area.setFont(new Font("Monospaced", Font.PLAIN, 20));
-	 		area.setEditable(false);
-	 		area.setOpaque(false);
-	 		JOptionPane.showInputDialog(null, area);
-	 		break;
+	 		case 1: break;
 	 		case 2: Minerals.deconstruct(); break;
-	 		case 3://missions break;
-	 		case 4: IntputCheck(name, "LASER DRILL", "SCANNER Mk.2", "STORAGE Mk.2", num); break;
-	 		case 5: break;
+	 		case 3: SpaceMap.Missions.add(Mission(StationObj.get(num).stFracObj)); break;
+	 		case 4: int mission = selectMission();
+		    		if (mission == -1) break; // cancer button   		
+		    		SpaceMap.Missions.get(mission).missionCheck(SpaceMap.rX * 100 + SpaceMap.rY, SpaceShip.Passangers);
+		    		SpaceMap.Missions.remove(mission);	
+		 			break;
+	 		case 5: IntputCheck(name, "LASER DRILL", "SCANNER Mk.2", "STORAGE Mk.2", num); break;
+	 		case 6: break;
 	 		}// switch "result" 			
-	 	  }while(result != 5); // do{}while
+	 	  }while(result != 6); // do{}while
 	 	}// tradeMin
 	 	//------------------------------------------------------------------------------------------------------------------------------// Shipyard
 	 	private static void tradeSPD(String name, int num) {
@@ -550,6 +481,7 @@ public class StationClass {
 	 			    "Refuel",
 	 			    "Repair",
 	 			    "Missions",
+	 			    "Complete the mission",
 	 			    "Spaceship",
 	 			    "Leave"
 	 			};
@@ -586,11 +518,16 @@ public class StationClass {
 	 		switch(result) {
 	 		case 0: refuel(num); break;
 	 		case 1:	repair(num); break;
-	 		case 3: IntputCheck(name, "ENGINE Mk.2", "STORAGE Mk.2", "HAUL Mk.1", num); break;
-	 		case 2: break;
-	 		case 4: 
+	 		case 4: IntputCheck(name, "ENGINE Mk.2", "STORAGE Mk.2", "HAUL Mk.1", num); break;
+	 		case 2: 
+	 		case 3: int mission = selectMission();
+		    		if (mission == -1) break; // cancer button   		
+		    		SpaceMap.Missions.get(mission).missionCheck(SpaceMap.rX * 100 + SpaceMap.rY, SpaceShip.Passangers);
+		    		SpaceMap.Missions.remove(mission);	
+		 			break;
+	 		case 5: break;
 	 		}// switch "result" 			
-	 	  }while(result != 4); // do{}while
+	 	  }while(result != 5); // do{}while
 	 	}// tradeSPD
 	 	
 	 	
@@ -1052,7 +989,61 @@ public class StationClass {
 	         //-------------------------------------------------------------------------------------
 
 	     }// switch "upgrades"
-
 	 } // PurchaseCheck
+	 
+	 
+	 
+	// ========== selectMission ========== //
+			public static int selectMission() {
+				 if (!SpaceMap.Missions.isEmpty()) {
+				int num;
+				ArrayList<String> SMTH = new ArrayList<>();
+				
+		        for (int i = 0; i < SpaceMap.Missions.size(); i++) {
+		            SMTH.add(SpaceMap.Missions.get(i).getName() + " " + SpaceMap.Missions.get(i).getCoordString() + " " + SpaceMap.Missions.get(i).getFrac());
+		        }
+		
+		        String answer = (String) JOptionPane.showInputDialog(
+		        	    null,
+		        	    "Select mission to complete it?",
+		        	    "Select a mission",
+		        	    JOptionPane.QUESTION_MESSAGE,
+		        	    null,
+		        	    SMTH.toArray(),
+		        	    SMTH.get(0)
+		        	);
+		
+		        if (answer == null) {
+		           return -1;
+		        }
+		
+		        return num = SMTH.indexOf(answer);
+			}// if !is.Empty()
+				 return -1;
+		}// selectMission
+	 
 	 	 	
+			
+	// ========== Mission ========== //		
+			public static Transportation Mission(String frac) {
+			    int pQuan = rand.nextInt(30) + 10;
+			    ArrayList<Integer> coords = new ArrayList<>();
+
+			    for (int i = 0; i < SpaceMap.WorldMap.length; i++) {
+			        for (int j = 0; j < SpaceMap.WorldMap[i].length; j++) {
+			            if (SpaceMap.WorldMap[i][j] == '+') {
+			                coords.add((i * 100) + j);
+			            }
+			        }// j
+			    }// i
+
+			    // assumes the map always has at least one '+'
+			    int coord = coords.get(rand.nextInt(coords.size()));
+
+			    Transportation mission = new Transportation("Transportation", frac, coord, pQuan);
+			    JOptionPane.showMessageDialog(null, "Transport " + pQuan + " passengers to the station at: " + mission.getCoordString() + 
+			    									"\nLeft: " + (SpaceMap.rX - coord / 100) + " | Down: " + (SpaceMap.rY - coord % 100) + 
+			    									"\n(If negative number shows up than you should go in opposite direction)");
+			    return mission;
+	}// Mission
 }// class

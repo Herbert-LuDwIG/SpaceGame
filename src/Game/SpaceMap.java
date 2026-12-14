@@ -25,12 +25,12 @@ public class SpaceMap {
 	//public static int TileDist = 150000;
 	public static DecimalFormat df1 = new DecimalFormat( "#.##" );
 	public static Scanner scan = new Scanner(System.in);
-	public static ArrayList<String> Missions = new ArrayList<>();
-	
+	public static ArrayList<Transportation> Missions = new ArrayList<>();
+	public static Random rand = new Random();
 	
 	//================= Main =================// Calls methods
 	public static void main(String[] args) {
-		Random rand = new Random();
+		
 		AlterraRep = rand.nextInt(30)-15;
 		ECRep = rand.nextInt(30)-15;
 		MISRep = rand.nextInt(30)-15;
@@ -371,7 +371,7 @@ public class SpaceMap {
         "Scanned planets",
         "Upgrades",
         "Inventory",
-        "Missions (in development)",
+        "Missions",
         "Quit"
     };
 
@@ -413,8 +413,16 @@ public class SpaceMap {
             	SpaceShip.InventoryCheck();
                 break;
 
-            case "Missions (in development)":
-                // Missions
+            case "Missions":
+                if(!Missions.isEmpty()) {
+                	String str = "";
+                	for(int i = 0; i < Missions.size(); i++) {
+                		str += Missions.get(i).getName() + " to the station: " + Missions.get(i).getCoordString();
+                	}// i < Missions.size()
+                	JOptionPane.showMessageDialog(null, str);
+                } else {
+                	JOptionPane.showMessageDialog(null, "No mission was taken");
+                }// if there is a missions
                 break;
         }// switch "method2"
     }// while()

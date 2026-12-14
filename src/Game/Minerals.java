@@ -5,7 +5,6 @@ import javax.swing.JOptionPane;
 public class Minerals {
 	// ========== Attributes ========== // 
 	String mineralName;
-	//double mineralKg;
 	
 	
 	
