@@ -256,7 +256,7 @@ public class StationClass {
 	 		
 	 		Object[] optionsCiv = {
 	 			    "Refuel",
-	 				"Trade",
+	 				"Sell",
 	 			    "Missions",
 	 			    "Spaceship",
 	 			    "Leave"
@@ -327,7 +327,7 @@ public class StationClass {
 	 		
 	 		Object[] optionsMil = {
 	 			    "Refuel",
-	 				"Trade",
+	 				"Sell",
 	 			    "Missions",
 	 			    "Spaceship",
 	 			    "Leave"
@@ -401,7 +401,7 @@ public class StationClass {
 	 		
 	 		Object[] optionsSci = {
 	 			    "Refuel",
-	 				"Trade",
+	 				"Sell",
 	 			    "Missions",
 	 			    "Spaceship",
 	 			    "Leave"
@@ -475,7 +475,7 @@ public class StationClass {
 	 		
 	 		Object[] optionsMin = {
 	 			    "Refuel",
-	 				"Trade",
+	 				"Sell",
 	 				"Deconstruct materials",
 	 			    "Missions",
 	 			    "Spaceship",

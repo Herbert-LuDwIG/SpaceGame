@@ -51,21 +51,32 @@ public class SpaceMap {
 	public static void MapGenerating() {
 		int n = 0;
 		int fMapX = MapX;
-		
-		String[] size = {"Micro (" + fMapX + "x" + fMapX + ")", "Small (" + fMapX*2 + "x" + fMapX*2 + ")", "Medium (" + fMapX*3 + "x" + fMapX*3 + ")", "Big (" + fMapX*6 + "x" + fMapX*6 + ")"};  
-	    String choice = (String) JOptionPane.showInputDialog(null, "Chose world's size","World Size",JOptionPane.QUESTION_MESSAGE,null, size, size[2]);
-	    
-	    if(choice == null) {
-	    	JOptionPane.showMessageDialog(null, "Bye!");
-            System.exit(0);
-	    }//if choice == null
- 	
-	    switch(choice) {
-	       case "Micro (15x15)":   n = 1; break;
-	       case "Small (30x30)":   n = 2; break;
-	       case "Medium (45x45)":  n = 3; break;
-	       case "Big (90x90)": 	   n = 4; break;
-	     }// switch "choice"
+		String micro = "Micro (" + fMapX + "x" + fMapX + ")", 
+				   small = "Small (" + fMapX*2 + "x" + fMapX*2 + ")",
+				   medium = "Medium (" + fMapX*3 + "x" + fMapX*3 + ")",
+				   big = "Big (" + fMapX*6 + "x" + fMapX*6 + ")";
+			
+			
+			String[] size = {micro, small, medium, big};  
+		    String choice = (String) JOptionPane.showInputDialog(null, "Chose world's size","World Size",JOptionPane.QUESTION_MESSAGE,null, size, size[2]);
+		    
+		    if(choice == null) {
+		    	JOptionPane.showMessageDialog(null, "Bye!");
+	            System.exit(0);
+		    }//if choice == null
+	 	
+		    if(choice == micro) {
+		    	n = 1;
+		    }
+		    if(choice == small) {
+		    	n = 2;
+		    }
+		    if(choice == medium) {
+		    	n = 3;
+		    }
+		    if(choice == big) {
+		    	n = 4;
+		    }
 	   
 	Random rand = new Random();
 	MapX *= n;
@@ -609,21 +620,6 @@ public class SpaceMap {
 				break;
 			case 5:
 				//Сбой навигационной системы
-				break;
-			case 6:
-				//Торговый караван
-				break;
-			case 7:
-				//Патруль одной из фракций
-				break;
-			case 8:
-				//
-				break;
-			case 9:
-				//
-				break;
-			case 10:
-				//
 				break;
 			}// switch "x"
 		}// if
