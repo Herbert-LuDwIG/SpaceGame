@@ -8,13 +8,15 @@ public class Transportation {
 	private String frac;
 	private String name;
 	private int coord;
+	private int coordEmployer;
 		
 	
-	public Transportation(String name, String frac, int coord, int passangerQuan) {
+	public Transportation(String name, String frac, int coord, int passangerQuan, int coord2) {
 		this.name = name;
 		this.coord = coord;
 		this.passangerQuan = passangerQuan;
 		this.frac = frac;
+		coordEmployer = coord2;
 	}
 
 	// ========== missionCheck ========== //
@@ -48,7 +50,7 @@ public class Transportation {
 												   +frac + "'s reputation: +4", "Could have been worse", JOptionPane.WARNING_MESSAGE);
 				SpaceShip.Passangers -= Math.min(quan, passangerQuan);
 				
-			} else if(quan <= 0){
+			} else if(quan <= 0 || coordEmployer == coord){
 				switch(this.frac) {
 				case "Alterra Corporation": 		 SpaceMap.AlterraRep += -10; break;
 		 		case "Mongolian Independent States": SpaceMap.MISRep += -10;     break;

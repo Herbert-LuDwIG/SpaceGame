@@ -18,7 +18,7 @@ public class StationClass {
 	static ArrayList<String> stationsName = new ArrayList<>();
 	static ArrayList<StationClass> StationObj = new ArrayList<>();
 	private String stNameObj, stFracObj, stTypeObj;
-	private static double fuelCostPerUnit = 5;
+	private static double fuelCostPerUnit = 4;
 	private static double repairCostPerHP = 12;
 	private static Random rand = new Random();
 	private static int rSt1, rSt2, rSt3;
@@ -1066,7 +1066,7 @@ public class StationClass {
 			    // assumes the map always has at least one '+'
 			    int coord = coords.get(rand.nextInt(coords.size()));
 
-			    Transportation mission = new Transportation("Transportation", frac, coord, pQuan);
+			    Transportation mission = new Transportation("Transportation", frac, coord, pQuan, ((SpaceMap.rX * 100) + SpaceMap.rY));
 			    JOptionPane.showMessageDialog(null, "Transport " + pQuan + " passengers to the station at: " + mission.getCoordString() + 
 			    									"\nDown: " + (coord / 100 - SpaceMap.rX) + " | Right: " + (coord % 100 - SpaceMap.rY) + 
 			    									"\n(If negative number shows up than you should go in opposite direction)\n Mission " + (SpaceMap.Missions.size() + 1) + "/3");
