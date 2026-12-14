@@ -19,9 +19,9 @@ public class Transportation {
 
 	// ========== missionCheck ========== //
 	public void missionCheck(int coord, int quan) {
-			if(quan == passangerQuan && frac.equals(this.frac)) {
+			if(quan >= passangerQuan && coord == getCoord()) {
 				
-					int x = SpaceMap.rand.nextInt(50 * quan) + 750;
+					int x = SpaceMap.rand.nextInt(50 * passangerQuan ) + 750;
 					SpaceMap.credits += x;
 						switch(this.frac) {
 						case "Alterra Corporation": 		 SpaceMap.AlterraRep += 7; break;
@@ -30,12 +30,12 @@ public class Transportation {
 				 		case "DeepRockGalactic":			 SpaceMap.DRGRep += 7;    break;
 						}
 					JOptionPane.showMessageDialog(null, "Thank you for helping" + frac + " for transportation its workers"
-													   +"Your reward: " + x + " credits\n"
+													   +"\nYour reward: " + x + " credits\n"
 													   +frac + "'s reputation: +7", "Success", JOptionPane.INFORMATION_MESSAGE);
-					SpaceShip.Passangers -= quan;
+					SpaceShip.Passangers -= Math.min(quan, passangerQuan);
 					
 			} else if(quan != passangerQuan || coord != getCoord()) {
-				int x = SpaceMap.rand.nextInt(50 * quan / 2) + 750;
+				int x = SpaceMap.rand.nextInt(50 * passangerQuan  / 2) + 750;
 				SpaceMap.credits += x;
 					switch(this.frac) {
 					case "Alterra Corporation": 		 SpaceMap.AlterraRep += -3; break;
@@ -44,11 +44,21 @@ public class Transportation {
 			 		case "DeepRockGalactic":			 SpaceMap.DRGRep += -3;    break;
 					}
 				JOptionPane.showMessageDialog(null, "You messed up with the passanger transportation, but your work is still appreciated"
-												   +"Your reward: " + x + " credits\n"
+												   +"\nYour reward: " + x + " credits\n"
 												   +frac + "'s reputation: +4", "Could have been worse", JOptionPane.WARNING_MESSAGE);
-				SpaceShip.Passangers -= quan;
+				SpaceShip.Passangers -= Math.min(quan, passangerQuan);
 				
-			} /*else if(quan != passangerQuan && !frac.equals(this.frac) && coord != getCoord()){
+			} else if(quan <= 0){
+				switch(this.frac) {
+				case "Alterra Corporation": 		 SpaceMap.AlterraRep += -10; break;
+		 		case "Mongolian Independent States": SpaceMap.MISRep += -10;     break;
+		 		case "European Coalition":			 SpaceMap.ECRep += -10; 	  break;
+		 		case "DeepRockGalactic":			 SpaceMap.DRGRep += -10;    break;
+				}
+				JOptionPane.showMessageDialog(null, "You completely messed up with the task\n"
+													+frac + "'s reputation: -10", "Oh no!", JOptionPane.WARNING_MESSAGE);
+			}
+			/*else if(quan != passangerQuan && !frac.equals(this.frac) && coord != getCoord()){
 					switch(frac) {
 					case "Alterra Corporation": 		 SpaceMap.AlterraRep += 1; break;
 			 		case "Mongolian Independent States": SpaceMap.MISRep += 1;     break;

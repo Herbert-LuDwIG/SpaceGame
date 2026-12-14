@@ -265,7 +265,7 @@ public class StationClass {
 	 		int result;
 	 		double rep = 0;
 	 		String WelcomeMessage =  "========================================================================================\n"
-						 	+ "                                    																		  Welcome to " +  StationObj.get(num).stNameObj + "!\n"
+	 				+ "                  Welcome to " +  StationObj.get(num).stNameObj + "! " + "  (" + SpaceMap.rX +  "x " + SpaceMap.rY + "y)" + "\n"
 						 	+ "========================================================================================";
 	 		
 	 		JTextArea WelcomeArea = new JTextArea(WelcomeMessage);
@@ -302,7 +302,12 @@ public class StationClass {
         		SpaceMap.Missions.remove(mission);	
 	 			break;
 	 		case 1: break;
-	 		case 2: SpaceMap.Missions.add(Mission(StationObj.get(num).stFracObj));
+	 		case 2: if(SpaceMap.Missions.size() < 3) {
+ 				SpaceMap.Missions.add(Mission(StationObj.get(num).stFracObj)); break;
+ 			} else {
+ 				JOptionPane.showMessageDialog(null, "Too many missions!\nYou can take no ore than 3!");
+ 				break;
+ 			}
 	 		case 5: break;
 	 		}// switch "result" 			
 	 	  }while(result != 5); // do{}while
@@ -321,7 +326,7 @@ public class StationClass {
 	 		int result;
 	 		double rep = 0;
 	 		String WelcomeMessage =  "========================================================================================\n"
-						 	+ "                                    																		  Welcome to " +  StationObj.get(num).stNameObj + "!\n"
+	 				+ "                  Welcome to " +  StationObj.get(num).stNameObj + "! " + "  (" + SpaceMap.rX +  "x " + SpaceMap.rY + "y)" + "\n"
 						 	+ "========================================================================================";
 	 		
 	 		JTextArea WelcomeArea = new JTextArea(WelcomeMessage);
@@ -351,7 +356,12 @@ public class StationClass {
 	 		switch(result) {
 	 		case 0: refuel(num); break;
 	 		case 1: break;
-	 		case 2: SpaceMap.Missions.add(Mission(StationObj.get(num).stFracObj)); break;
+	 		case 2: if(SpaceMap.Missions.size() < 3) {
+ 				SpaceMap.Missions.add(Mission(StationObj.get(num).stFracObj)); break;
+ 			} else {
+ 				JOptionPane.showMessageDialog(null, "Too many missions!\nYou can take no ore than 3!");
+ 				break;
+ 			}
 	 		case 3: int mission = selectMission();
 		    		if (mission == -1) break; // cancer button   		
 		    		SpaceMap.Missions.get(mission).missionCheck(SpaceMap.rX * 100 + SpaceMap.rY, SpaceShip.Passangers);
@@ -376,7 +386,7 @@ public class StationClass {
 	 		int result;
 	 		double rep = 0;
 	 		String WelcomeMessage =  "========================================================================================\n"
-						 	+ "                                    																		  Welcome to " +  StationObj.get(num).stNameObj + "!\n"
+						 	+ "                  Welcome to " +  StationObj.get(num).stNameObj + "! " + "  (" + SpaceMap.rX +  "x " + SpaceMap.rY + "y)" + "\n"
 						 	+ "========================================================================================";
 	 		
 	 		JTextArea WelcomeArea = new JTextArea(WelcomeMessage);
@@ -406,7 +416,12 @@ public class StationClass {
 	 		switch(result) {
 	 		case 0: refuel(num); break;
 	 		case 1: break;
-	 		case 2: SpaceMap.Missions.add(Mission(StationObj.get(num).stFracObj)); break;
+	 		case 2: if(SpaceMap.Missions.size() < 3) {
+ 				SpaceMap.Missions.add(Mission(StationObj.get(num).stFracObj)); break;
+ 			} else {
+ 				JOptionPane.showMessageDialog(null, "Too many missions!\nYou can take no ore than 3!");
+ 				break;
+ 			}
 	 		case 3: int mission = selectMission();
 		    		if (mission == -1) break; // cancer button   		
 		    		SpaceMap.Missions.get(mission).missionCheck(SpaceMap.rX * 100 + SpaceMap.rY, SpaceShip.Passangers);
@@ -432,7 +447,7 @@ public class StationClass {
 	 		int result;
 	 		double rep = 0;
 	 		String WelcomeMessage =  "========================================================================================\n"
-						 	+ "                                    																		  Welcome to " +  StationObj.get(num).stNameObj + "!\n"
+	 				+ "                  Welcome to " +  StationObj.get(num).stNameObj + "! " + "  (" + SpaceMap.rX +  "x " + SpaceMap.rY + "y)" + "\n"
 						 	+ "========================================================================================";
 	 		
 	 		JTextArea WelcomeArea = new JTextArea(WelcomeMessage);
@@ -463,7 +478,12 @@ public class StationClass {
 	 		case 0: refuel(num); break;
 	 		case 1: break;
 	 		case 2: Minerals.deconstruct(); break;
-	 		case 3: SpaceMap.Missions.add(Mission(StationObj.get(num).stFracObj)); break;
+	 		case 3: if(SpaceMap.Missions.size() < 3) {
+ 				SpaceMap.Missions.add(Mission(StationObj.get(num).stFracObj)); break;
+ 			} else {
+ 				JOptionPane.showMessageDialog(null, "Too many missions!\nYou can take no ore than 3!");
+ 				break;
+ 			}
 	 		case 4: int mission = selectMission();
 		    		if (mission == -1) break; // cancer button   		
 		    		SpaceMap.Missions.get(mission).missionCheck(SpaceMap.rX * 100 + SpaceMap.rY, SpaceShip.Passangers);
@@ -488,7 +508,7 @@ public class StationClass {
 	 		int result;
 	 		double rep = 0;
 	 		String WelcomeMessage =  "========================================================================================\n"
-						 	+ "                                    																		  Welcome to " +  StationObj.get(num).stNameObj + "!\n"
+	 				+ "                  Welcome to " +  StationObj.get(num).stNameObj + "! " + "  (" + SpaceMap.rX +  "x " + SpaceMap.rY + "y)" + "\n"
 						 	+ "========================================================================================";
 	 		
 	 		JTextArea WelcomeArea = new JTextArea(WelcomeMessage);
@@ -519,7 +539,12 @@ public class StationClass {
 	 		case 0: refuel(num); break;
 	 		case 1:	repair(num); break;
 	 		case 4: IntputCheck(name, "ENGINE Mk.2", "STORAGE Mk.2", "HAUL Mk.1", num); break;
-	 		case 2: 
+	 		case 2: if(SpaceMap.Missions.size() < 3) {
+ 				SpaceMap.Missions.add(Mission(StationObj.get(num).stFracObj)); break;
+ 			} else {
+ 				JOptionPane.showMessageDialog(null, "Too many missions!\nYou can take no ore than 3!");
+ 				break;
+ 			}	
 	 		case 3: int mission = selectMission();
 		    		if (mission == -1) break; // cancer button   		
 		    		SpaceMap.Missions.get(mission).missionCheck(SpaceMap.rX * 100 + SpaceMap.rY, SpaceShip.Passangers);
@@ -601,10 +626,10 @@ public class StationClass {
 	                     SpaceShip.engineCoef = 1;
 
 	                     switch (StationObj.get(num).stFracObj) {
-		                     case "Alterra Corporation": cost = 500 - (500 * (SpaceMap.AlterraRep / 100)); break;
-	                         case "Mongolian Independent States": cost = 500 - (500 * (SpaceMap.MISRep / 100)); break;
-	                         case "European Coalition": cost = 500 - (500 * (SpaceMap.ECRep / 100)); break;
-	                         case "DeepRockGalactic": cost = 500 - (500 * (SpaceMap.DRGRep / 100)); break;
+		                     case "Alterra Corporation": cost = 750 - (750 * (SpaceMap.AlterraRep / 100)); break;
+	                         case "Mongolian Independent States": cost = 750 - (750 * (SpaceMap.MISRep / 100)); break;
+	                         case "European Coalition": cost = 750 - (750 * (SpaceMap.ECRep / 100)); break;
+	                         case "DeepRockGalactic": cost = 750 - (750 * (SpaceMap.DRGRep / 100)); break;
 	                     }
 
 	                     SpaceMap.credits -= cost;
@@ -636,10 +661,10 @@ public class StationClass {
 	                     SpaceShip.storageCoef += 50;
 
 	                     switch (StationObj.get(num).stFracObj) {
-		                     case "Alterra Corporation": cost = 500 - (500 * (SpaceMap.AlterraRep / 100)); break;
-	                         case "Mongolian Independent States": cost = 500 - (500 * (SpaceMap.MISRep / 100)); break;
-	                         case "European Coalition": cost = 500 - (500 * (SpaceMap.ECRep / 100)); break;
-	                         case "DeepRockGalactic": cost = 500 - (500 * (SpaceMap.DRGRep / 100)); break;
+		                     case "Alterra Corporation": cost = 275 - (275 * (SpaceMap.AlterraRep / 100)); break;
+	                         case "Mongolian Independent States": cost = 275 - (275 * (SpaceMap.MISRep / 100)); break;
+	                         case "European Coalition": cost = 275 - (275 * (SpaceMap.ECRep / 100)); break;
+	                         case "DeepRockGalactic": cost = 275 - (275 * (SpaceMap.DRGRep / 100)); break;
 	                     }
 
 	                     SpaceMap.credits -= cost;
@@ -1019,6 +1044,7 @@ public class StationClass {
 		
 		        return num = SMTH.indexOf(answer);
 			}// if !is.Empty()
+				 JOptionPane.showMessageDialog(null, "You have no missions!");
 				 return -1;
 		}// selectMission
 	 
@@ -1042,8 +1068,9 @@ public class StationClass {
 
 			    Transportation mission = new Transportation("Transportation", frac, coord, pQuan);
 			    JOptionPane.showMessageDialog(null, "Transport " + pQuan + " passengers to the station at: " + mission.getCoordString() + 
-			    									"\nLeft: " + (SpaceMap.rX - coord / 100) + " | Down: " + (SpaceMap.rY - coord % 100) + 
-			    									"\n(If negative number shows up than you should go in opposite direction)");
+			    									"\nDown: " + (coord / 100 - SpaceMap.rX) + " | Right: " + (coord % 100 - SpaceMap.rY) + 
+			    									"\n(If negative number shows up than you should go in opposite direction)\n Mission " + (SpaceMap.Missions.size() + 1) + "/3");
+			    SpaceShip.Passangers += pQuan;
 			    return mission;
 	}// Mission
 }// class
