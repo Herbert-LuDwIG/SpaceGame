@@ -289,7 +289,7 @@ public class PlanetGeneration {
 							      moons.set(pID, moon);
 							   // mineral generation
 							      for(int i3 = 0; i3 < arr2.length; i3++) {
-							    	   Minerals min = new Minerals(minerals[rand.nextInt(minerals.length)], rand.nextInt(75) + 1);
+							    	   Minerals min = new Minerals(minerals[rand.nextInt(minerals.length)]);
 							    	   arr2[i3] = min; 
 							      }// i3
 							      
@@ -321,7 +321,7 @@ public class PlanetGeneration {
 						      moons.set(pID, moon);
 						   // mineral generation
 						      for(int i3 = 0; i3 < arr2.length; i3++) {
-						    	   Minerals min = new Minerals(minerals[rand.nextInt(minerals.length)], rand.nextInt(75) + 1);
+						    	   Minerals min = new Minerals(minerals[rand.nextInt(minerals.length)]);
 						    	   arr2[i3] = min; 
 						      }// i3
 						      
@@ -386,53 +386,75 @@ public class PlanetGeneration {
     // ========== Mine ========== //
     public static void Mine(Object[] resources) {
 
-        String str = "Mined resources:\n";
-        Random mineral = new Random();
-        //System.out.println("Resources count: " + resources.length);
-        for (int i = 0; i < resources.length; i++) {
+    	String str = "Mined resources:\n";
+    	Random mineral = new Random();
+    	boolean notEnough = false;
 
-            Minerals min = (Minerals) resources[i];
-            
-            switch (min.mineralName) {
+    	for (int i = 0; i < resources.length; i++) {
 
-                case "Chalcopyrite":
-                    int x = mineral.nextInt(3) + 1;
-                    SpaceShip.Chalcopyrite += x;
-                    str += "Chalcopyrite " + x + " kg\n";
-                    break;
+    	    Minerals min = (Minerals) resources[i];
 
-                case "Chamosite":
-                    int x2 = mineral.nextInt(4) + 1;
-                    SpaceShip.Chamosite += x2;
-                    str += "Chamosite " + x2 + " kg\n";
-                    break;
+    	    switch (min.mineralName) {
 
-                case "Esperite":
-                    int x3 = mineral.nextInt(1) + 1;
-                    SpaceShip.Esperite += x3;
-                    str += "Esperite " + x3 + " kg\n";
-                    break;
+    	        case "Chalcopyrite":
+    	            int x = mineral.nextInt(3) + 1;
+    	            if ((SpaceShip.Chalcopyrite += x) > SpaceShip.StorageCap) {
+    	                SpaceShip.Chalcopyrite = SpaceShip.StorageCap;
+    	                notEnough = true;
+    	            }
+    	            str += "Chalcopyrite " + x + " kg\n";
+    	            break;
 
-                case "Hydroxyapatite":
-                    int x4 = mineral.nextInt(2) + 1;
-                    SpaceShip.Hydroxyapatite += x4;
-                    str += "Hydroxyapatite " + x4 + " kg\n";
-                    break;
+    	        case "Chamosite":
+    	            int x2 = mineral.nextInt(4) + 1;
+    	            if ((SpaceShip.Chamosite += x2) > SpaceShip.StorageCap) {
+    	                SpaceShip.Chamosite = SpaceShip.StorageCap;
+    	                notEnough = true;
+    	            }
+    	            str += "Chamosite " + x2 + " kg\n";
+    	            break;
 
-                case "Langbeinite":
-                    int x5 = mineral.nextInt(2) + 1;
-                    SpaceShip.Langbeinite += x5;
-                    str += "Langbeinite " + x5 + " kg\n";
-                    break;
+    	        case "Esperite":
+    	            int x3 = mineral.nextInt(1) + 1;
+    	            if ((SpaceShip.Esperite += x3) > SpaceShip.StorageCap) {
+    	                SpaceShip.Esperite = SpaceShip.StorageCap;
+    	                notEnough = true;
+    	            }
+    	            str += "Esperite " + x3 + " kg\n";
+    	            break;
 
-                case "Stannite":
-                    SpaceShip.Stannite += 1;
-                    str += "Stannite 1 kg\n";
-                    break;
-            }// switch "min.mineralName"
-        }// i
+    	        case "Hydroxyapatite":
+    	            int x4 = mineral.nextInt(2) + 1;
+    	            if ((SpaceShip.Hydroxyapatite += x4) > SpaceShip.StorageCap) {
+    	                SpaceShip.Hydroxyapatite = SpaceShip.StorageCap;
+    	                notEnough = true;
+    	            }
+    	            str += "Hydroxyapatite " + x4 + " kg\n";
+    	            break;
 
+    	        case "Langbeinite":
+    	            int x5 = mineral.nextInt(2) + 1;
+    	            if ((SpaceShip.Langbeinite += x5) > SpaceShip.StorageCap) {
+    	                SpaceShip.Langbeinite = SpaceShip.StorageCap;
+    	                notEnough = true;
+    	            }
+    	            str += "Langbeinite " + x5 + " kg\n";
+    	            break;
+
+    	        case "Stannite":
+    	            if ((SpaceShip.Stannite += 1) > SpaceShip.StorageCap) {
+    	                SpaceShip.Stannite = SpaceShip.StorageCap;
+    	                notEnough = true;
+    	            }
+    	            str += "Stannite 1 kg\n";
+    	            break;
+    	    }// switch "min.mineralName"
+    	}// i
+    	if (notEnough) {
+    		str += "Some resources were lost\n";
+    	} else {
         JOptionPane.showMessageDialog(null, str, "Resources", JOptionPane.INFORMATION_MESSAGE);
+    	}
     }// Mine
     
     

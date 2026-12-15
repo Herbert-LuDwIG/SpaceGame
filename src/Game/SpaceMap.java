@@ -208,7 +208,7 @@ public class SpaceMap {
 		            rX--;
 		            fuel -= 3.5 - SpaceShip.engineCoef + (10 - (SpaceShip.shipEngineHP / 10));
 		            moved = true;
-		            int x = rand.nextInt(15) + 1;
+		            int x = rand.nextInt(75) + 1;
 		            event(x);
 		        }// if
 		        break;
@@ -218,7 +218,7 @@ public class SpaceMap {
 		            rY--;
 		            fuel -= 3.5 - SpaceShip.engineCoef + (10 - (SpaceShip.shipEngineHP / 10));
 		            moved = true;
-		            int x = rand.nextInt(15) + 1;
+		            int x = rand.nextInt(75) + 1;
 		            event(x);
 		        }// if
 		        break;
@@ -228,7 +228,7 @@ public class SpaceMap {
 		            rX++;
 		            fuel -= 3.5 - SpaceShip.engineCoef + (10 - (SpaceShip.shipEngineHP / 10));
 		            moved = true;
-		            int x = rand.nextInt(15) + 1;
+		            int x = rand.nextInt(75) + 1;
 		            event(x);
 		        }// if
 		        break;
@@ -238,7 +238,7 @@ public class SpaceMap {
 		            rY++;
 		            fuel -= 3.5 - SpaceShip.engineCoef + (10 - (SpaceShip.shipEngineHP / 10));
 		            moved = true;
-		            int x = rand.nextInt(15) + 1;
+		            int x = rand.nextInt(75) + 1;
 		            event(x);
 		        }// if
 		        break;
@@ -286,7 +286,7 @@ public class SpaceMap {
 			            rX--;
 			            fuel -= 2.5 - SpaceShip.engineCoef + (10 - (SpaceShip.shipEngineHP / 10));
 			            moved = true;
-			            int x = rand.nextInt(15) + 1;
+			            int x = rand.nextInt(75) + 1;
 			            event(x);
 			        }// if
 			        revealMap(WorldMap, FoW);
@@ -297,7 +297,7 @@ public class SpaceMap {
 			            rY--;
 			            fuel -= 2.5 - SpaceShip.engineCoef + (10 - (SpaceShip.shipEngineHP / 10));
 			            moved = true;
-			            int x = rand.nextInt(15) + 1;
+			            int x = rand.nextInt(75) + 1;
 			            event(x);
 			            revealMap(WorldMap, FoW);
 			        }// if
@@ -308,7 +308,7 @@ public class SpaceMap {
 			            rX++;
 			            fuel -= 2.5 - SpaceShip.engineCoef + (10 - (SpaceShip.shipEngineHP / 10));
 			            moved = true;
-			            int x = rand.nextInt(15) + 1;
+			            int x = rand.nextInt(75) + 1;
 			            event(x);
 			            revealMap(WorldMap, FoW);
 			        }// if
@@ -319,7 +319,7 @@ public class SpaceMap {
 			            rY++;
 			            fuel -= 2.5 - SpaceShip.engineCoef + (10 - (SpaceShip.shipEngineHP / 10));
 			            moved = true;
-			            int x = rand.nextInt(15) + 1;
+			            int x = rand.nextInt(75) + 1;
 			            event(x);
 			            revealMap(WorldMap, FoW);
 			        }// if
@@ -417,7 +417,8 @@ public class SpaceMap {
                 if(!Missions.isEmpty()) {
                 	String str = "";
                 	for(int i = 0; i < Missions.size(); i++) {
-                		str += Missions.get(i).getName() + " to the station: " + Missions.get(i).getCoordString();
+                		str += "\n------------------------------------------------------------\n";
+                		str += Missions.get(i).getName() + " to the station: " + Missions.get(i).getCoordString() + "\nDown: " + (Missions.get(i).getCoord() / 100 - SpaceMap.rX) + " | Right: " + (Missions.get(i).getCoord() % 100 - SpaceMap.rY);	
                 	}// i < Missions.size()
                 	JOptionPane.showMessageDialog(null, str);
                 } else {
@@ -518,7 +519,7 @@ public class SpaceMap {
 	            selectedPlanet = 2;
 	        }
 	
-	        // SCAN
+	        // planet scan
 	        if (selectedPlanet == 0) {
 	            switch (SpaceShip.scanLVL) {
 	                case 0:JOptionPane.showMessageDialog(null, "Buy a scanner first!","Warning",
@@ -527,7 +528,7 @@ public class SpaceMap {
 	            }// switch "SpaceShip.scanLVL"
 	        }// if selectedPlanet == 0
 	
-	     // MINE
+	     // planet mine
 	        else if (selectedPlanet == 1) {
 
 	            if (!SpaceShip.hasDrill) {
@@ -542,11 +543,7 @@ public class SpaceMap {
 
 	                if (PlanetGeneration.planetObj == null || index < 0 || PlanetGeneration.planetObj.get(index) == null) {
 
-	                    JOptionPane.showMessageDialog(null, "Planet not found!", "Mining", JOptionPane.WARNING_MESSAGE);
-
-	                } else if (PlanetGeneration.planetObj.get(index).resources == null || PlanetGeneration.planetObj.get(index).resources.length == 0) {
-
-	                    JOptionPane.showMessageDialog(null, "No resources available on this planet!", "Mining", JOptionPane.INFORMATION_MESSAGE);
+	                    JOptionPane.showMessageDialog(null, "Planet not scanned!", "Not mining", JOptionPane.WARNING_MESSAGE);
 
 	                } else {
 	                    PlanetGeneration.Mine(PlanetGeneration.planetObj.get(index).resources);
@@ -595,7 +592,7 @@ public class SpaceMap {
 	private static void event(int x) {
 		if(x == 1 && WorldMap[rX][rY] == Bstar || x == 1 && WorldMap[rX][rY] == star || x == 1 && WorldMap[rX][rY] == ' ') {
 			Random rand = new Random();
-			x = rand.nextInt(8) + 1;
+			x = rand.nextInt(2) + 1;
 			
 			switch(x) {
 			case 1:
@@ -613,21 +610,18 @@ public class SpaceMap {
 					int x1 = rand.nextInt(3);
 					switch(x1) {
 					default: JOptionPane.showMessageDialog(null, "You succesfully passed the asteroids!"); break;
-					case 1: JOptionPane.showMessageDialog(null, "Fail! The chosen route wasn't short!","Failure!", JOptionPane.PLAIN_MESSAGE); fuel -= (50 - ((SpaceShip.engineCoef) / 100 * 15)); break;
+					case 1: JOptionPane.showMessageDialog(null, "Fail! The chosen route was to long!","Failure!", JOptionPane.PLAIN_MESSAGE); fuel -= (50 - ((SpaceShip.engineCoef) / 100 * 15)); break;
 					}// switch "x1"
 				}// if...else
 				break;
 			case 2:
-				//Космический мусор
-				break;
-			case 3:
-				//Заброшенный грузовой контейнер
-				break;
-			case 4:
-				//Торговое судно передаёт координаты и просит о помощи.
-				break;
-			case 5:
-				//Сбой навигационной системы
+				if(SpaceShip.Passangers >= 1) {
+					JOptionPane.showMessageDialog(null, (rand.nextInt((int) Math.floor(5)) + 1) + " passangers died because of the space garbage collision");
+					if(SpaceShip.Passangers <= 0) {
+						SpaceShip.Passangers = 0;
+					}// to not to get a negati e value
+				}// if pQuan >= 1
+				
 				break;
 			}// switch "x"
 		}// if

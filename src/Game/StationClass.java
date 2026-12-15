@@ -126,7 +126,6 @@ public class StationClass {
 	 		
 	 	    double cost = (SpaceMap.fCap - SpaceMap.fuel) * fuelCostPerUnit;
 	 	    double u = 0;
-	 	    System.out.println(cost);
 	 	    switch(StationObj.get(num).stFracObj) {
 			case "Alterra Corporation": cost = cost - (cost * (SpaceMap.AlterraRep/100)); u = (SpaceMap.AlterraRep * -1); break;
 			case "Mongolian Independent States": cost = cost - (cost * (SpaceMap.MISRep/100)); u = (SpaceMap.MISRep * -1); break;
@@ -150,9 +149,9 @@ public class StationClass {
 	 	
 	 	
 	 	
-	 	// ========== repair ========== // Fully restores durability of the ship
+	 	// ========== repair ========== // Fully restores engine's durability
 	 	private static void repair(int num) {					
-	 		double cost = ((100 - SpaceShip.shipThrustersHP) + (100 - SpaceShip.shipEngineHP) + (100 - SpaceShip.shipStorageHP)) * repairCostPerHP;
+	 		double cost = (100 - SpaceShip.shipEngineHP) * repairCostPerHP;
 	 			 		
 	 		switch(StationObj.get(num).stFracObj) {
 	 			case "Alterra Corporation": cost = cost - (cost * (SpaceMap.AlterraRep/100)); break;
@@ -172,12 +171,10 @@ public class StationClass {
 	   		
 	   		switch(result) {			
 	   			case 0:
-	   				if(SpaceShip.shipThrustersHP == 100 && SpaceShip.shipEngineHP == 100 && SpaceShip.shipStorageHP == 100) {
+	   				if(SpaceShip.shipEngineHP == 100) {
 	   				JOptionPane.showMessageDialog(null, "Your ship doesn't need a repair!");	
-	   				} else if(SpaceMap.credits >= cost && SpaceShip.shipThrustersHP < 100 || SpaceMap.credits >= cost && SpaceShip.shipEngineHP < 100 || SpaceMap.credits >= cost && SpaceShip.shipStorageHP < 100){
-	   					SpaceShip.shipThrustersHP = 100;
+	   				} else if(SpaceMap.credits >= cost && SpaceShip.shipEngineHP < 100){
 	   					SpaceShip.shipEngineHP = 100;
-	   					SpaceShip.shipStorageHP = 100;
 	   					SpaceMap.credits -= cost;
 	   				} else {
 	   					JOptionPane.showMessageDialog(null,"Not enough credits!");
@@ -185,10 +182,6 @@ public class StationClass {
 	   				break;
 	   			case 1: break;
 	   		}
-	   								
-	 		
-	 		
-	 		
 	 	}// repair
 	 	
 	 	
@@ -297,11 +290,17 @@ public class StationClass {
 	 		case 4: IntputCheck(name, "ENGINE Mk.1", "STORAGE Mk.1", "HAUL Mk.1", num); break;
 	 		case 3: 
 	 			int mission = selectMission();
-        		if (mission == -1) break; // cancer button   		
+        		if (mission == -1) break; // cancer button  
+        	    if (SpaceMap.Missions.get(mission).getCoordEmployer() == ((SpaceMap.rX * 100) + SpaceMap.rY)) {
+        	        JOptionPane.showMessageDialog(null,
+        	            "You can't complete a mission at the station where you took it!",
+        	            "Wrong station", JOptionPane.WARNING_MESSAGE);
+        	        return; 
+        	    }
         		SpaceMap.Missions.get(mission).missionCheck(SpaceMap.rX * 100 + SpaceMap.rY, SpaceShip.Passangers);
         		SpaceMap.Missions.remove(mission);	
 	 			break;
-	 		case 1: break;
+	 		case 1: Minerals.sellMinerals(); break;
 	 		case 2: if(SpaceMap.Missions.size() < 3) {
  				SpaceMap.Missions.add(Mission(StationObj.get(num).stFracObj)); break;
  			} else {
@@ -355,7 +354,7 @@ public class StationClass {
 	 		
 	 		switch(result) {
 	 		case 0: refuel(num); break;
-	 		case 1: break;
+	 		case 1: Minerals.sellMinerals(); break;
 	 		case 2: if(SpaceMap.Missions.size() < 3) {
  				SpaceMap.Missions.add(Mission(StationObj.get(num).stFracObj)); break;
  			} else {
@@ -363,7 +362,13 @@ public class StationClass {
  				break;
  			}
 	 		case 3: int mission = selectMission();
-		    		if (mission == -1) break; // cancer button   		
+		    		if (mission == -1) break; // cancer button  
+		    	    if (SpaceMap.Missions.get(mission).getCoordEmployer() == ((SpaceMap.rX * 100) + SpaceMap.rY)) {
+		    	        JOptionPane.showMessageDialog(null,
+		    	            "You can't complete a mission at the station where you took it!",
+		    	            "Wrong station", JOptionPane.WARNING_MESSAGE);
+		    	        return; 
+		    	    }
 		    		SpaceMap.Missions.get(mission).missionCheck(SpaceMap.rX * 100 + SpaceMap.rY, SpaceShip.Passangers);
 		    		SpaceMap.Missions.remove(mission);	
 		 			break;
@@ -415,7 +420,7 @@ public class StationClass {
 	 		
 	 		switch(result) {
 	 		case 0: refuel(num); break;
-	 		case 1: break;
+	 		case 1: Minerals.sellMinerals(); break;
 	 		case 2: if(SpaceMap.Missions.size() < 3) {
  				SpaceMap.Missions.add(Mission(StationObj.get(num).stFracObj)); break;
  			} else {
@@ -423,7 +428,13 @@ public class StationClass {
  				break;
  			}
 	 		case 3: int mission = selectMission();
-		    		if (mission == -1) break; // cancer button   		
+		    		if (mission == -1) break; // cancer button  
+		    	    if (SpaceMap.Missions.get(mission).getCoordEmployer() == ((SpaceMap.rX * 100) + SpaceMap.rY)) {
+		    	        JOptionPane.showMessageDialog(null,
+		    	            "You can't complete a mission at the station where you took it!",
+		    	            "Wrong station", JOptionPane.WARNING_MESSAGE);
+		    	        return; 
+		    	    }
 		    		SpaceMap.Missions.get(mission).missionCheck(SpaceMap.rX * 100 + SpaceMap.rY, SpaceShip.Passangers);
 		    		SpaceMap.Missions.remove(mission);	
 		 			break;
@@ -476,7 +487,7 @@ public class StationClass {
 	 		
 	 		switch(result) {
 	 		case 0: refuel(num); break;
-	 		case 1: break;
+	 		case 1: Minerals.sellMinerals(); break;
 	 		case 2: Minerals.deconstruct(); break;
 	 		case 3: if(SpaceMap.Missions.size() < 3) {
  				SpaceMap.Missions.add(Mission(StationObj.get(num).stFracObj)); break;
@@ -485,7 +496,13 @@ public class StationClass {
  				break;
  			}
 	 		case 4: int mission = selectMission();
-		    		if (mission == -1) break; // cancer button   		
+		    		if (mission == -1) break; // cancer button  
+		    	    if (SpaceMap.Missions.get(mission).getCoordEmployer() == ((SpaceMap.rX * 100) + SpaceMap.rY)) {
+		    	        JOptionPane.showMessageDialog(null,
+		    	            "You can't complete a mission at the station where you took it!",
+		    	            "Wrong station", JOptionPane.WARNING_MESSAGE);
+		    	        return; 
+		    	    }
 		    		SpaceMap.Missions.get(mission).missionCheck(SpaceMap.rX * 100 + SpaceMap.rY, SpaceShip.Passangers);
 		    		SpaceMap.Missions.remove(mission);	
 		 			break;
@@ -546,7 +563,13 @@ public class StationClass {
  				break;
  			}	
 	 		case 3: int mission = selectMission();
-		    		if (mission == -1) break; // cancer button   		
+		    		if (mission == -1) break; // cancer button  
+		    	    if (SpaceMap.Missions.get(mission).getCoordEmployer() == ((SpaceMap.rX * 100) + SpaceMap.rY)) {
+		    	        JOptionPane.showMessageDialog(null,
+		    	            "You can't complete a mission at the station where you took it!",
+		    	            "Wrong station", JOptionPane.WARNING_MESSAGE);
+		    	        return; 
+		    	    }
 		    		SpaceMap.Missions.get(mission).missionCheck(SpaceMap.rX * 100 + SpaceMap.rY, SpaceShip.Passangers);
 		    		SpaceMap.Missions.remove(mission);	
 		 			break;
@@ -1059,11 +1082,10 @@ public class StationClass {
 			        for (int j = 0; j < SpaceMap.WorldMap[i].length; j++) {
 			            if (SpaceMap.WorldMap[i][j] == '+') {
 			                coords.add((i * 100) + j);
-			            }
+			            }// if it is a station, where there's no player
 			        }// j
 			    }// i
 
-			    // assumes the map always has at least one '+'
 			    int coord = coords.get(rand.nextInt(coords.size()));
 
 			    Transportation mission = new Transportation("Transportation", frac, coord, pQuan, ((SpaceMap.rX * 100) + SpaceMap.rY));

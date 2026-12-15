@@ -9,16 +9,13 @@ import javax.swing.JTextArea;
 public class SpaceShip {
 	
 	// ========== Attributes ========== //
-	public static boolean hasDrill = false, Autopilot = true;
-	public static int engineCoef = 0, scanLVL = 0, storageCoef = 50, haulDefCoef = 0;
+	public static boolean hasDrill = true, Autopilot = true;
+	public static int engineCoef = 0, scanLVL = 2, storageCoef = 50, haulDefCoef = 0;
 	public static int Fe = 0, Cu = 0, U = 0, Al = 0, Ti = 0, Chalcopyrite = 0, Chamosite = 0, Esperite = 0, Hydroxyapatite = 0, Langbeinite = 0, Stannite = 0;
 	public static int StorageCap = 50;
 	public static int Passangers = 0;
-	public static double shipStorageHP = 100, shipEngineHP = 100, shipThrustersHP = 100;
+	public static double shipEngineHP = 100;
 	public static ArrayList<Integer> mineralsInventory = new ArrayList<>();
-	public static int Astrelon = 0;
-	public static int Vellaris = 0;
-	public static int Noctarium = 0;
 	//public static double shipHP = (shipStorageHP + shipEngineHP + shipThrustersHP) / 3;
 	
 	
