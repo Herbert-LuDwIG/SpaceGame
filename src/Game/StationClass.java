@@ -300,7 +300,17 @@ public class StationClass {
         		SpaceMap.Missions.get(mission).missionCheck(SpaceMap.rX * 100 + SpaceMap.rY, SpaceShip.Passangers);
         		SpaceMap.Missions.remove(mission);	
 	 			break;
-	 		case 1: Minerals.sellMinerals(); break;
+	 		case 1: double money = Minerals.sellMinerals(); 
+			 		double u = 0; // reputational impact on sale
+			 	    switch(StationObj.get(num).stFracObj) {
+					case "Alterra Corporation": money = money - (money * (SpaceMap.AlterraRep/100)); u = (SpaceMap.AlterraRep * -1); break;
+					case "Mongolian Independent States": money = money - (money * (SpaceMap.MISRep/100)); u = (SpaceMap.MISRep * -1); break;
+					case "European Coalition": money = money - (money * (SpaceMap.ECRep/100)); u = (SpaceMap.ECRep * -1); break;
+					case "DeepRockGalactic": money = money - (money * (SpaceMap.DRGRep/100)); u = (SpaceMap.DRGRep * -1);  break;
+					}// switch
+						JOptionPane.showMessageDialog(null, "Total sale: " + money + " credits");
+						SpaceMap.credits += money;
+						break;
 	 		case 2: if(SpaceMap.Missions.size() < 3) {
  				SpaceMap.Missions.add(Mission(StationObj.get(num).stFracObj)); break;
  			} else {
@@ -354,7 +364,17 @@ public class StationClass {
 	 		
 	 		switch(result) {
 	 		case 0: refuel(num); break;
-	 		case 1: Minerals.sellMinerals(); break;
+	 		case 1: double money = Minerals.sellMinerals(); 
+			 		double u = 0; // reputational impact on sale
+			 	    switch(StationObj.get(num).stFracObj) {
+					case "Alterra Corporation": money = money - (money * (SpaceMap.AlterraRep/100)); u = (SpaceMap.AlterraRep * -1); break;
+					case "Mongolian Independent States": money = money - (money * (SpaceMap.MISRep/100)); u = (SpaceMap.MISRep * -1); break;
+					case "European Coalition": money = money - (money * (SpaceMap.ECRep/100)); u = (SpaceMap.ECRep * -1); break;
+					case "DeepRockGalactic": money = money - (money * (SpaceMap.DRGRep/100)); u = (SpaceMap.DRGRep * -1);  break;
+					}// switch
+						JOptionPane.showMessageDialog(null, "Total sale: " + money + " credits");
+						SpaceMap.credits += money;
+						break;
 	 		case 2: if(SpaceMap.Missions.size() < 3) {
  				SpaceMap.Missions.add(Mission(StationObj.get(num).stFracObj)); break;
  			} else {
@@ -420,7 +440,17 @@ public class StationClass {
 	 		
 	 		switch(result) {
 	 		case 0: refuel(num); break;
-	 		case 1: Minerals.sellMinerals(); break;
+	 		case 1: double money = Minerals.sellMinerals(); 
+			 		double u = 0; // reputational impact on sale
+			 	    switch(StationObj.get(num).stFracObj) {
+					case "Alterra Corporation": money = money - (money * (SpaceMap.AlterraRep/100)); u = (SpaceMap.AlterraRep * -1); break;
+					case "Mongolian Independent States": money = money - (money * (SpaceMap.MISRep/100)); u = (SpaceMap.MISRep * -1); break;
+					case "European Coalition": money = money - (money * (SpaceMap.ECRep/100)); u = (SpaceMap.ECRep * -1); break;
+					case "DeepRockGalactic": money = money - (money * (SpaceMap.DRGRep/100)); u = (SpaceMap.DRGRep * -1);  break;
+					}// switch
+						JOptionPane.showMessageDialog(null, "Total sale: " + money + " credits");
+						SpaceMap.credits += money;
+						break;
 	 		case 2: if(SpaceMap.Missions.size() < 3) {
  				SpaceMap.Missions.add(Mission(StationObj.get(num).stFracObj)); break;
  			} else {
@@ -487,7 +517,17 @@ public class StationClass {
 	 		
 	 		switch(result) {
 	 		case 0: refuel(num); break;
-	 		case 1: Minerals.sellMinerals(); break;
+	 		case 1: double money = Minerals.sellMinerals(); 
+			 		double u = 0; // reputational impact on sale
+			 	    switch(StationObj.get(num).stFracObj) {
+					case "Alterra Corporation": money = money - (money * (SpaceMap.AlterraRep/100)); u = (SpaceMap.AlterraRep * -1); break;
+					case "Mongolian Independent States": money = money - (money * (SpaceMap.MISRep/100)); u = (SpaceMap.MISRep * -1); break;
+					case "European Coalition": money = money - (money * (SpaceMap.ECRep/100)); u = (SpaceMap.ECRep * -1); break;
+					case "DeepRockGalactic": money = money - (money * (SpaceMap.DRGRep/100)); u = (SpaceMap.DRGRep * -1);  break;
+					}// switch
+	 				JOptionPane.showMessageDialog(null, "Total sale: " + money + " credits");
+	 				SpaceMap.credits += money;
+	 				break;
 	 		case 2: Minerals.deconstruct(); break;
 	 		case 3: if(SpaceMap.Missions.size() < 3) {
  				SpaceMap.Missions.add(Mission(StationObj.get(num).stFracObj)); break;

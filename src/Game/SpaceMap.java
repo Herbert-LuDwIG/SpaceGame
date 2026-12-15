@@ -30,13 +30,12 @@ public class SpaceMap {
 	
 	//================= Main =================// Calls methods
 	public static void main(String[] args) {
-		
 		AlterraRep = rand.nextInt(30)-15;
 		ECRep = rand.nextInt(30)-15;
 		MISRep = rand.nextInt(30)-15;
 		DRGRep = rand.nextInt(30)-15;
 		StationClass.loadStations();
-		credits = rand.nextInt(1000) + 506750;
+		credits = 5000;
 	    MapGenerating();
 		mapPrint(WorldMap, FoW);
 		PlanetGeneration.loadMoons();

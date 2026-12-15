@@ -82,7 +82,7 @@ public class Minerals {
 		
 	
 	// ========== sellMinerals ========== //
-	public static void sellMinerals() {
+	public static double sellMinerals() {
 		int profit, profitOverall = 0;
 		String str = "";
 		
@@ -92,13 +92,11 @@ public class Minerals {
 		int x4 = 7;  if (SpaceShip.Ti > 0) {str += "Titanium: " + (x4 * SpaceShip.Ti) + " credits\n";profit = x4 * SpaceShip.Ti; profitOverall += profit; SpaceShip.Ti = 0;}
 		int x5 = 10; if (SpaceShip.U > 0)  {str += "Uranium: " + (x5 * SpaceShip.U) + " credits\n";profit = x5 * SpaceShip.U; profitOverall += profit; SpaceShip.U = 0;}
 		
-		if(str.length() > 0) {
-		  JOptionPane.showMessageDialog(null, str + "\nTotal sale: " + profitOverall + " credits");
-		} else {
-			JOptionPane.showMessageDialog(null, "You have nothing to sell!");
+		if(str.length() <= 0) {
+		  JOptionPane.showMessageDialog(null, "You have nothing to sell!");
 		}
 		
-		SpaceMap.credits += profitOverall;
+		return profitOverall;
 	}// sellMinerals
 	
 }// class
